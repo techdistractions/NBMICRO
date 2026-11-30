@@ -1,0 +1,18 @@
+TARGET MICROWIN
+CONST Base = -120
+GLOBAL TextValue AS STRING * 5
+DIM Number AS INTEGER
+STARTUP SUB Main
+SUB Main()
+
+    Number = Base - 3
+    TextValue = Str$(Number)
+    MsgBox TextValue
+    TextValue = "Hello world"
+    MsgBox TextValue
+    IF Val("  -123abc") = Number THEN
+        MsgBox "YES"
+    ELSE
+        MsgBox "NO"
+    END IF
+END SUB

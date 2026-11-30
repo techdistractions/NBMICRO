@@ -1,0 +1,12 @@
+TARGET MICROWIN
+GLOBAL Scores() AS LONG
+STARTUP SUB Main
+SUB Main()
+    REDIM Scores(1)
+    Scores(1) = 150000
+    REDIM PRESERVE Scores(3)
+    MsgBox Str$(Scores(1))
+    MsgBox Str$(UBound(Scores))
+    ERASE Scores
+    MsgBox Str$(UBound(Scores))
+END SUB

@@ -1,0 +1,15 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+    LOCAL Value AS INTEGER
+    Value = 5
+    MsgBox "PASS " + Str$(Total(3, 65536, 7))
+    Increment(Value, 3)
+    MsgBox "PASS " + Str$(Value)
+END SUB
+FUNCTION Total(A AS INTEGER, B AS LONG, C AS INTEGER) AS LONG
+    Total = A + B + C
+END FUNCTION
+SUB Increment(BYREF Item AS INTEGER, Amount AS INTEGER)
+    Item = Item + Amount
+END SUB

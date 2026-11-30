@@ -1,0 +1,160 @@
+NOWN16 REUSE / 0.0.4
+Source reference: NOWBASIC_STARTUP_20261127_173051_b6c550d91.ZIP.
+NOWN16/SRC/NOWN/NBNEGEN.INC: build_exe_header. Retain the MZ 0400h NE
+position, two segment records and old-loader table locations. Adapt the
+field arithmetic in MICRO.ASM finish_ne for dynamic code length, compact
+paragraph-aligned DATA and minimum allocation; eliminate unrelated state.
+NOWN16/SRC/MODULES/OWNLOW/L18.ASM: semt_emit (sem_emit_msgbox_term and
+sem_emit_msgbox_stmt_tail). Adapt the direct native Pascal MessageBox
+argument order and USER ordinal import, with null parent and fixed title.
+No full routine transplant in this release; existing startup sequence and
+native header layout are retained. General expression and GUI semantics
+remain to be transplanted. Do not claim NOWN16 compiler parity.
+
+SIZE: initialized output buffer doubles as literal scratch (1024 bytes
+saved compared with separate pools); forward copy safe because destination
+never exceeds source and all literal text is scanned before finalization.
+The 0.0.3 initialized editor buffer is intentionally unchanged. Further
+zero-fill allocation and compact MZ/NE header experiments must be gated by
+native Win2.03 qualification. Fixed 8-message and 127-byte literal bounds
+are temporary limits, not the final MICROWIN profile.
+
+NOWN16/SRC/NOWN/NOWNEMIT.ASM: early native CreateMenu/ChangeMenu ordering
+and append flags, adapted for host File/Build menus with tiny command tables.
+NOWN16/SRC/MODULES/NOWNUI.ASM: WM_SIZE deferred handling and MoveWindow ABI.
+Host editor uses native EDIT and both scrollbars, no custom control subclass.
+
+0.0.5: NOWN16/SRC/MODULES/OWNGEN/G23.ASM (g326_emit_enh_tab): reuse the
+early native EDIT EM_REPLACESEL (0412h) / USER.SendMessage ordinal 111 ABI.
+Micro intercepts Tab only for its own editor before TranslateMessage. Four
+fixed spaces avoid selection-column queries and runtime augmentation. The
+compiler's existing comment scanner is retained, with compact whitespace
+matching between multiword keywords.
+
+0.0.6: Preserve the NOWN16 early-loader envelope and all emitted bytes.
+Store its invariant header and startup as sparse nonzero runs. The compiler
+reconstructs it in a reserved DATA tail, with explicit initialization.
+NOWN16 NBNEGEN.INC uses DATA minalloc as the allocated DGROUP extent;
+Micro applies the same NE mechanism to its own output workspace.
+The guarded native EDIT source buffer remains file-backed. No runtime
+packing/decompressor or change to emitted application ABI.
+
+0.0.7: NOWN16/SRC/RES/NBWIN1.ICO and SRC/MODULES/OWNGEN/G22.ASM
+(ne50_icon_win1, resource flags, alignment). Retain 64x64 AND/XOR planes;
+normalize 0001h file header to 0101h NE resource header. Only native
+RT_ICON #1, no Win3 image/group. Bitmap packed using repeated rows; native
+export reconstructs full resource without guest ICO. Host class registration
+unchanged; no custom minimized icon painter. Native appearance pending.
+
+0.0.8: NOWN16/SRC/MODULES/NBEMIT37.ASM uses A1h/A3h for direct word
+accumulator loads/stores; adapted to Micro's compact named-symbol table.
+Existing NE startup, MessageBox fragments and icon are retained. The new
+recursive descent and conditional branches are Micro implementations, not
+a wholesale NOWN16 expression parser transplant. Runtime expressions emit
+8086 machine code directly. No extra interpreter or runtime library.
+
+0.0.9: Retain the 0.0.8 direct native expression emitter and signed
+comparison encoding, extending its false-branch patching to a common
+IF/DO WHILE block stack. New Micro implementation, not a copied NOWN16
+control-flow routine. LANGREF INTEGER expression precedence and zero-divisor
+behavior are retained. The 23-byte guarded native IDIV fragment is shared
+by / and MOD in the compiler; generated code is inline (no new imports).
+
+0.0.10: NOWN16 SRC/NOWN/NOWNSTR.INC sem_emit_val: signed decimal prefix,
+leading spaces and optional sign; compact native NUL-terminated adaptation.
+LANGREF fixed STRING * 1..255 capacity and integer Str$/Val semantics.
+STRRT.ASM contains compact new Micro routines, not copied entire NOWN16
+modules. No new API imports. Fixed buffers currently initialized in exported
+DATA; compiler scratch remains reserved memory. CONST literals substituted
+using existing immediate emitter, no variable storage. No claim of full
+NOWN16 string or CONST parity.
+
+0.0.11: NOWN16 OWNLOW/L22.ASM sem_control_goto, sem_resolve_gotos and
+sem_patch_rel16; OWNLOW/L01.ASM sem_resolve_call_fixups reviewed. Adapt the
+same native relative displacement = target - (operand + 2) and scoped
+resolution, not the segmented metadata/worker machinery. Micro uses one
+fixed table with a linked list in unresolved emitted words; no per-call
+metadata in the output. Function result has native BP frame, not NOWN16's
+full parameter/local/type lowering. This is a compact adaptation, not a
+claim of full procedure parity or a literal module transplant.
+
+0.0.12: FORMRT.ASM adapts existing MICRO WNDCLASS, Win16 Pascal callback,
+  CreateWindow and GetMessage/TranslateMessage/DispatchMessage sequences
+  derived from NOWN16; native class and style choices checked against
+  NOWN16 SRC/MODULES/NBCTLE.ASM (STATIC, BUTTON, EDIT). Reuses compiler
+  flow_record, read_name, string_literal, reserve_text, emit_fragment,
+  statement_next and finish_ne; no copied full compiler modules.
+
+0.0.13: original NBWIN1 asset retained; native class registration now
+loads RT_ICON #1 in the host and generated form runtime, adapting the
+NOWN16 LoadIcon Pascal argument sequence but targeting the old icon
+resource format. No Win3 group resources or custom painting. Win2.03
+actual loading still needs UAT.
+
+0.0.14: NOWN16 OWNGEN/G22.ASM P30 header values and exact 744-byte NB
+colour DIB; native group #1 references image #2. Compact run stream.
+Win3-only resource table omits legacy mono; early profile unchanged.
+
+0.0.15: NOWN16 NBEMIT37.ASM native BS_CHECKBOX=2, BS_RADIOBUTTON=4 and
+BM_SETCHECK 0401h (WIN101), 00F1h (WIN300). No transplanted synthetic
+state/group behavior. Shared native SetWindowText Pascal ABI.
+
+0.0.17: NOWN16/SRC/NOWN/NOWNPROP.ASM (USER.CheckMenuItem ordinal 154,
+MF_CHECKED=8); NBEMIT37.ASM (ChangeMenu separator MF_APPEND|MF_SEPARATOR,
+0900h, full null far pointer); OWNGEN/G23.ASM (LoadCursor 173, SetCursor 69,
+system arrow 32512). Native wait cursor 32514, preserve previous cursor.
+No new API dependency for emitted applications.
+
+0.0.18: NOWN16 NOWNFIL.INC sptxm_cut/copy/paste uses WM_CUT 0300h,
+WM_COPY 0301h, WM_PASTE 0302h, SendMessage ordinal 111. NOWNUI.ASM
+GetVersion KERNEL ordinal 3, major AL; OWNGEN/G23.ASM GetKeyState USER
+ordinal 106. Micro shares one clipboard dispatch and a small key table.
+Plain captions for Win1, native ampersands for Win2+.
+
+0.0.19: Reuse existing NOWN16-derived G22 Win3 icon/group and NE resource
+profile for a second host binary. Expected Windows version 030Ah, distinct
+resident name NBMICR3. No duplicate code or data within either executable.
+Native loader/USER behaviour remains unqualified. MiniPad will reuse native
+EDIT selection, text load/save and search helpers where size-effective.
+
+0.0.20: Native clipboard method emission reuses form_set_check's existing
+SendMessage ABI and the NOWN16-derived 0300h..0302h message convention;
+no new native imports or form runtime bytes. EDIT native style bits normalized
+at END TEXTBOX. Len/InStr use compact demand-emitted 8086 fragments, following
+LANGREF's one-based search contract, not wholesale NOWN16 routines.
+
+0.0.21: bounded live EDIT read uses the existing host editor's native
+GetWindowText (USER ordinal 36) ABI in the shared generated form runtime.
+No custom control or temporary string allocation.
+
+0.0.22: NOWN16/SRC/NOWN/NOWNLOW.INC spps_tb_selstart/spps_tb_sellength
+and spps_tb_sel_bounds: reuse Win16 selection message ABI and bounds rules.
+Micro shares one native getter and one setter with a common EM_GETSEL call;
+no extra persistent selection state. All generated form apps currently carry
+these helpers; demand-linking form helpers is a future size opportunity.
+
+0.0.23: NOWN16 OWNGEN/G23.ASM, NOWN/NOWNPROP.ASM and NOWN/NOWNLOW.INC
+reference native style reads via USER.GetWindowLong(135), EnableWindow(34),
+ShowWindow(42), and GDI.CreateSolidBrush(66). Reuse the native ABI and high
+word WS_VISIBLE/WS_DISABLED masks. No imported IsWindowVisible or custom
+control drawing. Native class brush used for explicit FORM RGB only.
+
+0.0.24: host Win3 packaging revised from 030Ah to 0300h; shared NOWN16
+early Windows API baseline; no COMMDLG. Form relocation records packed as
+offset WORD, module BYTE, ordinal BYTE; expand to normal NE fixups on export.
+
+Open/Save As: adapt NOWN16/SRC/NOWN/NOWNGUI.ASM gui_browse_fill,
+gui_browse_append_spec, gui_browse_sync_name and gui_browse_enter_dir;
+NOWNUI directory restoration pattern. A shared modal native control
+window uses USER DlgDirList/DlgDirSelect and DOS 2.x path queries.
+No custom list rendering or COMMDLG. Native UAT remains outstanding.
+
+0.0.29: NOWN16 OWNGEN/G23.ASM (BeginPaint USER 39, EndPaint USER 40),
+NBGEN37.INC gps_line/gps_ellipse/gps_rectangle and SetPixel call order.
+Demand-link GRAPHRT in Paint forms only. One shared Move/drawing argument
+emitter, one GDI dispatcher, no persistent surface or allocated brush.
+
+B31: FSENUM.ASM shares the DlgDirList argument setup and writable
+stack-local pattern buffer between the native IDE dialog and optional
+guest runtime. Host and emitted runtime use separate linked copies.
+FileExists uses DOS INT 21h AX=4300h and rejects directory/volume labels.

@@ -1,0 +1,1248 @@
+NOWBASIC MICRO HELP 0.0.124
+Search uppercase headings with Find.
+D = declaration   R = runtime read
+W = runtime write
+[optional] denotes optional syntax.
+
+CORE LANGUAGE
+================================================
+DIRECTIVE TARGET
+  TARGET MICROWIN
+  Required first non-comment line.
+
+DIRECTIVE STARTUP
+  STARTUP SUB Main
+  STARTUP FORM MainForm
+  GLOBAL/CONST go before STARTUP. One startup.
+  SUB startup reserves Main as its entry point. FORM startup
+  permits a callable SUB Main, including static DIM/CONST in it.
+
+SYNTAX COMMENT
+  ' comment
+  MsgBox "It's OK" ' inline comment
+  Keywords/names ignore case; names up to 31 chars.
+  Tabs and spaces are allowed.
+
+TYPE INTEGER
+  Signed 16-bit: -32768..32767. Arithmetic wraps.
+
+TYPE LONG
+  Signed 32-bit: -2147483648..2147483647.
+  DIM Total AS LONG; GLOBAL and LOCAL also work.
+  Signed + - * / MOD wrap to 32 bits. An INTEGER
+  operand is sign-extended when paired with LONG.
+  100000 and 65535& are LONG literals; explicit &
+  forces LONG for small values. Unsuffixed literals
+  0..65535 retain INTEGER bit-pattern semantics.
+  Decimal LONG bit patterns up to 4294967295.
+  Use LoWord to explicitly narrow to INTEGER.
+  LONG arrays and stack-local scalars supported.
+  LONG scalar parameters and returns supported.
+  LONG FOR counters supported.
+
+TYPE SINGLE
+  Four-byte finite binary32 software arithmetic.
+  GLOBAL, DIM, LOCAL, scalar parameters/returns.
+  Fixed and REDIM numeric arrays, FOR and SELECT.
+  1.25, .5, 2E-3 and 1! are SINGLE literals.
+  + - * / and signed comparisons; no SINGLE MOD.
+  Arithmetic/comparisons require CSNG for mixed SINGLE operands.
+  Min/Max retain documented mixed INTEGER/SINGLE promotion.
+  Str$ formats about seven significant digits.
+  Overflow saturates, underflow flushes to zero;
+  division by zero returns zero. No 8087 needed.
+  Decimal conversion is approximate.
+
+FUNCTION CSNG
+  CSNG(number) or CSNG(text): convert to SINGLE.
+  Text accepts decimal prefix and exponent.
+  Invalid text returns zero.
+
+FUNCTION CINT
+  CINT(real): truncate toward zero to INTEGER.
+  SINGLE overflow saturates to signed word range.
+
+FUNCTION CLNG
+  CLNG(real): truncate toward zero to LONG.
+  SINGLE overflow saturates to signed LONG range.
+
+TYPE STRING
+  AS STRING: dynamic scalar, initially empty.
+  Assignment grows storage on the Windows heap.
+  Allocation failure preserves the old value.
+  Direct and concatenated strings share DGROUP.
+  Dynamic strings support GLOBAL, DIM and LOCAL.
+  Scalar STRING BYVAL/BYREF and returns supported.
+  Native TEXTBOX.Text and file list string reads
+  may be assigned to dynamic strings.
+  LINE INPUT and INPUT$ accept dynamic strings.
+  STRING * n  (1..28672)
+  Fixed capacity, NUL-terminated; initially empty.
+  Assignment truncates to capacity.
+  Sizes >255 use RAM, not initialized EXE bytes.
+  Large strings share guest DGROUP, less heap/stack.
+
+STATEMENT GLOBAL
+  GLOBAL Count AS INTEGER
+  GLOBAL Name AS STRING * 40
+  Shared by Main, procedures and form events.
+
+STATEMENT DIM
+  DIM Count AS INTEGER
+  DIM Name AS STRING * 40
+  File-scope DIM only; use LOCAL in procedures.
+
+STATEMENT LOCAL
+  LOCAL Value AS INTEGER
+  LOCAL Total AS LONG
+  LOCAL Message AS STRING
+  At start of Main, SUB or FUNCTION. Native stack
+  words are cleared on entry; mutable BYVAL copies.
+  LONG/SINGLE locals occupy two native stack words.
+  LOCAL/parameter names must not shadow globals.
+  LOCAL INTEGER, LONG or SINGLE FOR counters.
+
+STATEMENT ARRAY
+  GLOBAL Scores(20) AS INTEGER
+  DIM Scores(20) AS INTEGER
+  Scores(1) = 10
+  Index bounds 0..declared literal upper bound.
+  Fixed INTEGER/LONG/SINGLE/STRING arrays.
+  Numeric elements zero; strings initially empty.
+  DIM Amounts(20) AS LONG
+  DIM Rates(20) AS SINGLE
+  DIM Names(20) AS STRING
+  Index and bounds expressions use INTEGER.
+  Invalid numeric read returns 0; string read empty.
+  Invalid write ignored.
+
+STATEMENT REDIM
+  DIM Scores() AS INTEGER
+  REDIM Scores(20)
+  REDIM PRESERVE Scores(40)
+  Dynamic INTEGER, LONG, SINGLE and STRING arrays.
+  REDIM clears values unless PRESERVE is used.
+  Allocation failure preserves old array/bounds.
+  String elements own separate heap strings.
+  Discarded elements are freed on resize or ERASE.
+
+STATEMENT ERASE
+  ERASE Scores: free dynamic array and its elements.
+
+FUNCTION UBOUND
+  UBound(Scores): dynamic array upper bound.
+  Unallocated dynamic array returns -1.
+  Fixed arrays are rejected.
+
+FUNCTION LBOUND
+  LBound(Scores): dynamic array lower bound (0).
+  Unallocated dynamic array returns -1.
+  Fixed arrays are rejected.
+
+STATEMENT CONST
+  CONST Limit = 10
+  Signed integer literal; global or Main scope.
+
+STATEMENT ASSIGNMENT
+  Count = (Count + 2) * 3
+  Name = "Hello"
+  Name = Str$(Count)
+  Strings support + for concatenation and
+  case-sensitive byte comparisons (=, <>, <,
+  >, <=, >=). Fixed and dynamic scalars supported.
+
+OPERATOR ARITHMETIC
+  +  -  *  /  MOD  ( )
+  Unary +/-; * / MOD before + -.
+  Integer division truncates toward zero.
+  /0 and MOD 0 = 0; SINGLE MOD is rejected.
+
+OPERATOR COMPARISON
+  =  <>  <  <=  >  >=
+  Signed numeric relations return 0 or 1.
+
+OPERATOR AND
+  AND, OR, XOR, NOT; nonzero is true.
+  Results are 0 or 1. Both operands evaluated.
+  Precedence: unary, * / MOD, + -, relations,
+  AND, OR, XOR. TRUE=1, FALSE=0.
+  IF and DO WHILE accept numeric expressions.
+  Example: IF Count > 0 AND NOT FALSE THEN
+  Comparisons may also appear in assignments.
+
+STATEMENT IF
+  IF Count >= 10 THEN
+      MsgBox "Done"
+  ELSEIF Count = 9 THEN
+      MsgBox "Almost"
+  ELSE
+      MsgBox "More"
+  END IF
+  ELSEIF and ELSE are optional.
+  Structured block nesting: 8 combined.
+
+STATEMENT FOR
+  FOR Index = 1 TO 10 [STEP numericExpression]
+      MsgBox Str$(Index)
+  NEXT [Index]
+  Mutable numeric scalar counter; default STEP 1.
+  Global, local, BYVAL and BYREF counters supported.
+  Limit and step are evaluated once per entry.
+  Negative steps count down. Runtime zero skips.
+  Literal STEP 0 is rejected. Signed overflow
+  terminates before wrapping. SINGLE loops stop
+  if rounding prevents the counter changing.
+
+STATEMENT NEXT
+  NEXT or NEXT Index closes the active FOR loop.
+  If named, the counter must match that loop.
+
+STATEMENT DO WHILE
+  DO [WHILE|UNTIL condition]
+      Count = Count + 1
+  LOOP [WHILE|UNTIL condition]
+  Pre-test, post-test or unconditional loop.
+  WHILE continues on nonzero; UNTIL on zero.
+
+STATEMENT EXIT FOR
+  EXIT FOR leaves the nearest active FOR loop.
+
+STATEMENT EXIT DO
+  EXIT DO leaves the nearest active DO loop.
+
+STATEMENT SELECT CASE
+  SELECT CASE numericExpression
+  CASE 1, 3
+      MsgBox "Odd"
+  CASE 4 TO 6
+      MsgBox "Range"
+  CASE ELSE
+      MsgBox "Other"
+  END SELECT
+  Selector evaluated once. Values and inclusive
+  ranges are tested in order; first match wins.
+  CASE ELSE optional and must be last.
+
+STATEMENT GOTO
+  GOTO Again
+  Again:
+  Label on its own line, in the same procedure.
+
+STATEMENT SUB
+  SUB Main()
+      Work()
+  END SUB
+  SUB Work()
+      MsgBox "Done"
+  END SUB
+  Main first in SUB-startup programs. In FORM apps,
+  place helpers and event handlers after all forms.
+  INTEGER/LONG/SINGLE/STRING scalar parameters.
+  Arguments evaluate left to right.
+  BYVAL is default. BYREF aliases a writable
+  scalar of the same type (global or stack).
+  Forwarding a BYREF parameter preserves its alias.
+  STRING BYREF requires a dynamic scalar.
+  BYVAL STRING copies into owned local storage.
+  Parentheses optional only for zero arguments.
+
+STATEMENT FUNCTION
+  FUNCTION Answer() AS INTEGER
+      Answer = 6 * 7
+  END FUNCTION
+  INTEGER/LONG/SINGLE/STRING scalar returns.
+  Example: FUNCTION Twice(N AS LONG) AS LONG
+  Assign the function name; defaults: 0 or empty.
+  Call Answer(). Helpers in SUB- and FORM-startup
+  programs.
+
+STATEMENT MSGBOX
+  MsgBox "Hello"
+  MsgBox Name
+  MsgBox Str$(Count)
+  Native OK-only message box; fixed title.
+
+FUNCTION STR$
+  Str$(integerOrLongExpression)
+  Signed decimal text, no positive leading space.
+
+FUNCTION LOWORD
+  LoWord(longExpression)
+  Low 16 bits, returned as INTEGER.
+
+FUNCTION HIWORD
+  HiWord(longExpression)
+  High 16 bits, returned as INTEGER.
+
+FUNCTION MAKELONG
+  MakeLong(lowWord, highWord)
+  Combine two INTEGER words into a LONG value.
+
+FUNCTION VAL
+  Val(stringTerm)
+  Signed decimal prefix; leading spaces allowed.
+
+FUNCTION LEN
+  Len(stringTerm)
+  Character count, excluding NUL terminator.
+
+FUNCTION INSTR
+  InStr(text, find)
+  InStr(start, text, find)
+  Case-sensitive. One-based position; 0 if absent
+  or invalid start. Empty find matches at a valid
+  start through Len(text)+1.
+
+FUNCTION ASC
+  Asc(text): first byte value, 0 for empty.
+
+FUNCTION CHR$
+  Chr$(integer): low byte as a character.
+  Chr$(0) is empty (NUL-terminated strings).
+
+FUNCTION LEFT$
+  Left$(text, count): first count characters.
+  Negative or zero count returns empty.
+
+FUNCTION RIGHT$
+  Right$(text, count): last count characters.
+  Count beyond length returns the entire string.
+
+FUNCTION MID$
+  Mid$(text, start [, count]): one-based slice.
+  Invalid start/nonpositive count returns empty.
+  Omitted count takes remaining text (max 32767).
+
+FUNCTION LTRIM$
+  LTrim$(text): remove leading ASCII spaces.
+
+FUNCTION RTRIM$
+  RTrim$(text): remove trailing ASCII spaces.
+
+FUNCTION TRIM$
+  Trim$(text): remove leading/trailing spaces.
+
+FUNCTION UCASE$
+  UCase$(text): uppercase ASCII letters.
+
+FUNCTION LCASE$
+  LCase$(text): lowercase ASCII letters.
+
+FUNCTION INPUTBOX$
+  Answer = InputBox$("Enter your name:")
+  Native modal prompt with OK and Cancel.
+  Prompt: string term; use a short single line.
+  Returns up to 127 characters; Cancel or dialog
+  failure returns an empty string. Assign the
+  result before another InputBox$ call.
+
+FUNCTION COMMAND$
+  Args = Command$
+  MsgBox Command$
+  Startup arguments only; up to 127 characters.
+  Leading spaces/tabs removed. Empty if absent.
+  Accepted as a string term.
+
+STATEMENT SHELL
+  Shell "CHILD.EXE first second"
+  Shell Command$
+  Launch a Windows executable without waiting.
+  Path relative to DOS cwd, or explicit DOS path.
+  The first token is the executable; remaining
+  text is passed to the child. Quoted paths allowed
+  in string values. Path and args: 127 chars each.
+
+STATEMENT SHELLWAIT
+  ShellWait "CHILD.EXE first second"
+  ShellWait Command$
+  Launch and wait cooperatively for the launched
+  instance to finish. Other instances may remain.
+  Same path and argument syntax as Shell.
+
+FUNCTION SHELLERROR
+  ShellError()
+  0 = success, nonzero = DOS/Windows launch error.
+  87 = invalid command, 1 = zero loader handle.
+  This is not a child exit code.
+
+FILES
+================================================
+FUNCTION FILEEXISTS
+  FileExists(path)
+  1 = regular file; 0 = absent, error or directory.
+  Paths are string terms; relative to DOS cwd.
+
+STATEMENT OPEN
+  OPEN path FOR INPUT AS #1
+  OPEN path FOR OUTPUT AS #1
+  OPEN path FOR APPEND AS #1
+  INPUT: existing file. OUTPUT: create/truncate.
+  APPEND: open at end, or create missing file.
+  For save-new, probe INPUT and create only on
+  file-not-found (ERR = 53). Probe/create is not atomic.
+  OPEN path FOR BINARY AS #1
+  BINARY: read/write, create missing, no truncate.
+  Channels: literal numbers 1..32767, DOS limited.
+
+FUNCTION FILEKILL
+  Result = FileKill(path)
+  Delete one named DOS file. Returns 1 on success,
+  0 on failure.
+  Rejects empty and wildcard paths. Close files first.
+
+FUNCTION FILERENAME
+  Result = FileRename(oldPath, newPath)
+  Rename a file; destination must not exist.
+  Returns 1 on success, 0 on failure.
+  Rejects empty/wildcard paths.
+  Close relevant files first; DOS decides sharing.
+
+STATEMENT PRINT #
+  PRINT #1, stringTerm
+  PRINT #1, stringTerm;
+  PRINT #1
+  Write text followed by DOS CRLF; semicolon
+  suppresses CRLF. No value writes CRLF only.
+
+STATEMENT LINE INPUT #
+  LINE INPUT #1, StringVariable
+  Read one line; LF ends line, CR skipped.
+  Fixed strings truncate excess chars. Dynamic
+  strings grow as needed; errors retain old value.
+  At EOF, empty result. Channel errors raise ERR.
+
+FUNCTION INPUT$
+  Doc = INPUT$(Count, #1)
+  Count: INTEGER expression, clipped to destination
+  fixed STRING capacity; dynamic strings grow.
+  Direct scalar assignment.
+  Reads up to Count bytes, preserving CR/LF. Short
+  final read is valid. Embedded NUL (13) rejected;
+  read failures clear fixed strings; dynamic strings
+  retain the previous value. Channel errors raise ERR.
+  For whole documents also check EOF after reading.
+  General expression use unsupported.
+
+FUNCTION EOF
+  EOF(1)
+  1 = EOF, 0 = more input. Probes byte and restores
+  position; channel errors raise ERR.
+
+STATEMENT CLOSE
+  CLOSE #1
+  Release file channel; failed close retains handle.
+
+STATEMENT ON ERROR GOTO
+  ON ERROR GOTO label
+  ON ERROR RESUME NEXT
+  ON ERROR GOTO 0
+  Procedure-local handlers; supported in SUBs,
+  FUNCTIONs and form event procedures. Applies to
+  explicit ERROR and channel I/O failures. Label
+  handlers trap errors until RESUME; automatic mode
+  continues at the next statement and retains ERR.
+  GOTO 0 disables the current procedure's handler.
+  Unhandled errors propagate through caller cleanup.
+  Unhandled application errors terminate with a
+  diagnostic. App.Error and other built-in failure
+  families are not supported.
+
+STATEMENT ON ERROR RESUME NEXT
+  See STATEMENT ON ERROR GOTO.
+
+STATEMENT ERROR
+  ERROR integerExpression
+  Raise explicit error 1..99 (out of range: 5).
+  Active handlers are not re-entered.
+
+STATEMENT RESUME
+  RESUME | RESUME NEXT | RESUME label
+  Retry the failed statement, continue at the next
+  statement, or jump to a local label. Successful
+  RESUME clears ERR. No active error: error 20.
+
+PROPERTY ERR
+  ERR or Err.Number
+  Current BASIC error number, initially zero.
+  Sticky after automatic continuation; cleared by
+  successful RESUME. Channel I/O DOS status maps to
+  BASIC numbers: 53 file not found, 76 path not
+  found, 70 access denied, 52 bad file handle,
+  55 already open, 61 disk full, 62 past EOF,
+  58 destination exists, otherwise 57 I/O error.
+  Status-return file/directory functions retain their
+  documented return values. FileError is retired.
+
+PROPERTY ERR.NUMBER
+  Alias of ERR. See PROPERTY ERR.
+
+STATEMENT GET # / PUT #
+  GET #2, Scalar
+  PUT #2, numericExpression or stringExpression
+  INTEGER = 2 bytes; LONG/SINGLE = 4, little-endian.
+  STRING: 2-byte little-endian count, followed by
+  exact text bytes (no trailing NUL). GET accepts
+  a fixed-capacity STRING scalar; PUT also accepts
+  dynamic STRING expressions. GET preserves its target
+  on failure. Short read raises 62; other I/O errors
+  raise 57. Failed reads may advance the file.
+  File channel number must be a literal.
+
+STATEMENT SEEK
+  SEEK #2, 70000&
+  Zero-based nonnegative byte offset.
+
+FUNCTION LOC / LOF
+  LOC(2): position; LOF(2): file length (LONG).
+  Channel errors raise ERR. LOF preserves position.
+
+FUNCTION CHDIR / MKDIR / RMDIR
+  ChDir(path), MkDir(path), RmDir(path): 1 or 0.
+  No wildcards.
+
+FUNCTION CURDIR$
+  CurDir$: DOS drive and current directory.
+
+FUNCTION DIR$
+  Dir$(pattern) starts a regular-file search.
+  Dir$ continues; empty string at end/no match.
+  One enumeration per application. DOS DTA restored
+  after each search.
+
+FUNCTION FILECOPY
+  FileCopy(source, destination): 1 or 0.
+  Copies binary bytes in 512-byte chunks. No
+  overwrite.
+  No wildcards. DOS paths
+  only. Failed copies attempt to remove partial files.
+  A failed close can leave a file.
+
+PROPERTY WINVER
+  WINVER returns the Windows-reported version code:
+  major * 100 + minor (e.g. 101, 203, 300).
+  Independent of selected NE target; compatibility
+  layers may report an emulated version.
+
+PROPERTY SCREENWIDTH / SCREENHEIGHT / SCREENDEPTH
+  ScreenWidth, ScreenHeight: current display pixels.
+  ScreenDepth: bits per pixel times number of planes.
+  Zero if a screen DC cannot be obtained.
+
+PROPERTY FREEMEM
+  FreeMem returns LONG bytes of the largest potential
+  free global block (GlobalCompact(0)), not total RAM.
+
+FUNCTION ABS / SGN
+  Abs(x): magnitude; signed minimum wraps.
+  Sgn(x): -1, 0 or 1. All numeric types.
+
+FUNCTION MIN / MAX
+  Min(a,b), Max(a,b): mixed numeric types.
+
+FUNCTION RND
+  Rnd(): INTEGER 0..32767.
+
+STATEMENT RANDOMIZE
+  RANDOMIZE [integerSeed]; default uses DOS clock.
+
+FUNCTION DATE$ / TIME$
+  Date$: YYYY-MM-DD; Time$: HH:MM:SS (DOS clock).
+
+FORMS AND CONTROLS
+================================================
+STARTUP FORM Name; declare FORM and native children.
+Place event SUBs after all form declarations;
+no parameters.
+Event-local INTEGER/LONG and typed helper calls.
+Use GLOBAL variables for retained event state.
+All positions and sizes are pixels.
+
+SHARED WINDOW MEMBERS
+================================================
+PROPERTY CONTROL.LEFT / TOP / WIDTH / HEIGHT
+  D/R/W: native outer bounds, in pixels.
+  Left = 10  (one property per source line)
+  X = Editor.Left
+  Editor.Width = 120
+  Child origins relative to parent client area;
+  top-level origins relative to screen. Runtime
+  positions signed; nonpositive sizes ignored.
+
+PROPERTY CONTROL.VISIBLE
+PROPERTY FORM.VISIBLE
+  D/R/W: TRUE/FALSE; runtime nonzero = true.
+  Visible = TRUE
+  Editor.Visible = FALSE
+  State = Editor.Visible
+  Own visibility style, not window occlusion.
+
+PROPERTY CONTROL.ENABLED
+PROPERTY FORM.ENABLED
+  D/R/W: TRUE/FALSE; runtime nonzero = enabled.
+  Enabled = TRUE
+  Editor.Enabled = Count
+  State = Editor.Enabled
+
+PROPERTY CONTROL.TABSTOP
+  D/R: TRUE/FALSE, native WS_TABSTOP style.
+  State = Editor.TabStop
+
+PROPERTY CONTROL.CAPTION
+  D/R/W: native caption; fixed or dynamic STRING.
+  Caption = "Ready"
+  Status.Caption = Str$(Count)
+  Name = Status.Caption
+
+METHOD CONTROL.SETFOCUS
+  Name.SetFocus()
+  Native keyboard focus; child controls only.
+
+METHOD CONTROL.MOVE
+  Name.Move(left, top, width, height)
+  Four INTEGER expressions; forms and children.
+  Startup Resize is deferred; avoid resize loops.
+
+EVENT CONTROL.CLICK
+  SUB AddButton.Click()
+      MsgBox "Clicked"
+  END SUB
+  BUTTON, CHECKBOX, RADIO. No parameters.
+
+CONTROL FORM
+================================================
+  FORM MainForm
+      Caption = "My application"
+      Width = 240
+      Height = 140
+  END FORM
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Caption                     D/R/W
+  Visible, Enabled            D/R/W
+  BackColor                   D
+  Style, Owner                D
+  Resizable, SystemMenu       D
+  MinButton, MaxButton        D
+  ClientWidth, ClientHeight   R
+  ForeColor                   W
+  Methods: Move, PSet, Line, Rectangle, Ellipse, Circle,
+           Refresh.
+  Events: Load, Resize, Paint.
+
+PROPERTY FORM.STYLE
+  Style = WINDOW (default), DIALOG, POPUP or CHILD.
+  Startup form must be WINDOW. Auxiliary forms are
+  hidden by default. DIALOG is modeless; use frame
+  properties for fixed size and chrome. Close hides
+  an auxiliary; closing startup exits the program.
+
+PROPERTY FORM.OWNER
+  Owner = MainForm
+  Required for DIALOG, POPUP and CHILD. Must name
+  startup form; WINDOW cannot specify Owner.
+  Form and child counts share the emitted data pool.
+  Control tables contain only declared controls.
+  Auxiliary forms support ordinary non-file controls.
+  Load, Resize and menus: startup only.
+  Paint graphics: single-form programs.
+  MULTFORM.NBS demonstrates all four styles.
+
+PROPERTY FORM.BACKCOLOR
+  BackColor = Default
+  BackColor = RGB(224,240,255)
+  Literal RGB 0..255; native GDI class brush.
+
+PROPERTY FORM.RESIZABLE
+PROPERTY FORM.SYSTEMMENU
+PROPERTY FORM.MINBUTTON
+PROPERTY FORM.MAXBUTTON
+  TRUE/FALSE; default TRUE. SystemMenu=FALSE
+  suppresses min/max. Native frame flags.
+
+PROPERTY FORM.CLIENTWIDTH
+PROPERTY FORM.CLIENTHEIGHT
+  R: client pixels; startup cached, auxiliary live.
+  W = MainForm.ClientWidth
+
+EVENT FORM.LOAD
+  SUB MainForm.Load()
+      Status.Caption = "Ready"
+  END SUB
+  Native children already created.
+
+EVENT FORM.RESIZE
+  SUB MainForm.Resize()
+      W = MainForm.ClientWidth
+      H = MainForm.ClientHeight
+      Editor.Move(0,0,W,H)
+  END SUB
+  Declare W,H as GLOBAL INTEGER. Deferred WM_SIZE;
+  non-minimized, coalesced, after Load at startup.
+
+EVENT FORM.PAINT
+  SUB MainForm.Paint()
+      MainForm.Line(0,0,100,100)
+  END SUB
+  Native WM_PAINT. Redraw scene each time.
+  Drawing methods belong inside Paint.
+
+PROPERTY FORM.FORECOLOR
+  MainForm.ForeColor = RGB(0,128,255)
+  W: literal RGB 0..255 during Paint. Default black.
+  Device maps colours, including monochrome.
+
+METHOD FORM.PSET
+  MainForm.PSet(x,y)
+  Pixel in current drawing colour.
+
+METHOD FORM.LINE
+  MainForm.Line(x1,y1,x2,y2)
+  Native pen line in current colour.
+
+METHOD FORM.RECTANGLE
+  MainForm.Rectangle(l,t,r,b [,filled])
+  Outline if omitted/0, solid if nonzero.
+
+METHOD FORM.ELLIPSE
+  MainForm.Ellipse(l,t,r,b [,filled])
+  Same fill convention as Rectangle.
+
+METHOD FORM.CIRCLE
+  MainForm.Circle(x,y,radius [,filled])
+  Positive radius, same fill convention.
+  All coordinates/fill flags: INTEGER expressions.
+
+METHOD FORM.REFRESH
+  MainForm.Refresh()
+  Invalidate client with erase; Paint declared first.
+  Call from other events, not from Paint.
+
+CONTROL LABEL
+================================================
+  LABEL Status
+      Caption = "Ready"
+  END LABEL
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Caption                     D/R/W
+  Visible, Enabled            D/R/W
+  Methods: Move. Native STATIC.
+
+CONTROL BUTTON
+================================================
+  BUTTON AddButton
+      Caption = "Add"
+      TabStop = TRUE
+  END BUTTON
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Caption                     D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Methods: Move. Events: Click. Native button.
+
+CONTROL TEXTBOX
+================================================
+  TEXTBOX Editor
+      Text = "Hello"
+      Multiline = TRUE
+      VScroll = TRUE
+      HScroll = TRUE
+      WordWrap = FALSE
+      NoHideSel = TRUE
+  END TEXTBOX
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Text                        D/R/W
+  Multiline, VScroll          D
+  HScroll, WordWrap           D
+  NoHideSel                   D
+  SelStart, SelLength         R/W
+  MaxLength                   D
+  Methods: Move, Cut, Copy, Paste, ScrollToCaret.
+  Events: Change.
+
+EVENT TEXTBOX.CHANGE
+  SUB Editor.Change()
+      Status.Caption = Editor.Text
+  END SUB
+  Native EN_CHANGE; deferred, coalesced. Programmatic
+  text changes may notify; avoid self-trigger loops.
+
+PROPERTY TEXTBOX.TEXT
+  Text = "Initial"
+  Editor.Text = Name
+  Name = Editor.Text
+  Live native EDIT text; fixed or dynamic STRING.
+  Dynamic read failure yields an empty string.
+  Read truncates to destination capacity.
+
+PROPERTY TEXTBOX.MULTILINE
+PROPERTY TEXTBOX.VSCROLL
+PROPERTY TEXTBOX.HSCROLL
+PROPERTY TEXTBOX.WORDWRAP
+  D: TRUE/FALSE. Scroll/wrap require Multiline.
+  HScroll implies no wrap. Native EDIT styles.
+
+PROPERTY TEXTBOX.NOHIDESEL
+  NoHideSel = TRUE
+  Selection stays visible without focus. Default off.
+
+PROPERTY TEXTBOX.SELSTART
+  Editor.SelStart = 6
+  Count = Editor.SelStart
+  Zero-based start; preserves length if possible.
+  Clamped to text; negative = 0.
+
+PROPERTY TEXTBOX.SELLENGTH
+  Editor.SelLength = 5
+  Count = Editor.SelLength
+  Selected character count; clamped to text.
+  Negative = 0. InStr returns one-based position.
+
+METHOD TEXTBOX.CUT
+METHOD TEXTBOX.COPY
+METHOD TEXTBOX.PASTE
+  Editor.Cut()
+  Editor.Copy()
+  Editor.Paste()
+  Native clipboard operations.
+
+PROPERTY TEXTBOX.MAXLENGTH
+  MaxLength = 28672
+  Declaration only: 1..32767. Native EDIT input limit.
+  Omitted: native default.
+  Native limits may be lower. Does not truncate program-assigned text.
+
+METHOD TEXTBOX.SCROLLTOCARET
+  Editor.ScrollToCaret()
+  Uses the current selection/caret. Multiline: requests scrolling to
+  the selected line; native control may clamp near EOF. Single-line:
+  requests selection visibility through native EDIT selection.
+
+CONTROL CHECKBOX
+================================================
+  CHECKBOX Check1
+      Caption = "Enabled"
+  END CHECKBOX
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Caption                     D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Value                       D/R/W
+  Methods: Move. Events: Click.
+
+PROPERTY CHECKBOX.VALUE
+  Value = 1  (declaration; 0/1 or TRUE/FALSE)
+  Check1.Value = 1
+  0 = unchecked; 1 = checked. Native state read.
+
+CONTROL RADIO
+================================================
+  RADIO Radio1
+      Caption = "Choice"
+  END RADIO
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Caption                     D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Value                       D/R/W
+  Methods: Move. Events: Click.
+
+PROPERTY RADIO.VALUE
+  Value = 1  (declaration; 0/1 or TRUE/FALSE)
+  Radio1.Value = 1
+  0 = unchecked; 1 = checked. Clear peers explicitly.
+
+CONTROL DRIVELIST
+================================================
+  DRIVELIST Drives
+      Width = 50
+  END DRIVELIST
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Value                       R/W
+  Drive                       D/R/W
+  Text                        R
+  SelectedPath                R
+  Methods: Move, Refresh. Events: Change.
+  Native list populated with DOS drives at startup.
+
+METHOD DRIVELIST.REFRESH
+  Drives.Refresh()
+  Rebuild drive list.
+
+PROPERTY DRIVELIST.DRIVE
+  Drive = "C:"
+  Drives.Drive = "C:"
+  Selected = Drives.Drive
+  Native selection only; does not change DOS cwd.
+  Returns uppercase drive plus colon, or empty.
+  Invalid or unavailable drives leave selection.
+  Declaration sets selection after startup listing.
+
+PROPERTY DRIVELIST.SELECTEDPATH
+  Location = Drives.SelectedPath
+  Selected drive root, e.g. C:\, or empty.
+  Assign Location to a DIRLIST or FILELIST Path.
+  Use a 68-character destination for navigation.
+
+PROPERTY DRIVELIST.TEXT
+  Selected = Drives.Text
+  Displayed list text (e.g. [-c-]); empty if none.
+  Read-only. Short destination strings truncate.
+
+PROPERTY DRIVELIST.VALUE
+  Index = Drives.Value
+  Drives.Value = 0
+  Zero-based selection; -1 = none.
+
+EVENT DRIVELIST.CHANGE
+  SUB Drives.Change()
+      MsgBox Str$(Drives.Value)
+  END SUB
+  Native selection notification.
+
+CONTROL DIRLIST
+================================================
+  DIRLIST Dirs
+      Width = 100
+  END DIRLIST
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Value                       R/W
+  Text                        R
+  SelectedPath                R
+  Path                        D/R/W
+  Methods: Move, Refresh. Events: Change.
+  Native list of directories in its stored Path.
+
+METHOD DIRLIST.REFRESH
+  Dirs.Refresh()
+  Rebuild list in its stored Path.
+
+PROPERTY DIRLIST.PATH
+  Path = "C:\GAMES"
+  Dirs.Path = "C:\GAMES"
+  Location = Dirs.Path
+  Absolute DOS path, e.g. C:\ or C:\GAMES.
+  Default is the current DOS directory at startup.
+  A declaration applies after initial listing and
+  before Form.Load. Unavailable paths keep default.
+  Assigning refreshes only this list. Invalid or
+  unavailable paths leave the previous Path.
+  Returns normalized drive and directory; bounded
+  by destination length. Maximum 66 path chars.
+  DOS drive and cwd are restored after listing.
+  For navigation, assign the desired absolute path.
+
+PROPERTY DIRLIST.SELECTEDPATH
+  Location = Dirs.SelectedPath
+  Dirs.Path = Location
+  Absolute candidate from Path and selected name.
+  Parent selection returns a path ending in \..;
+  assigning Path normalizes it. Empty if no valid
+  selection or candidate exceeds 66 characters.
+  Use a 68-character destination for navigation.
+
+PROPERTY DIRLIST.TEXT
+  Selected = Dirs.Text
+  Displayed list text (e.g. [GAMES]); empty if none.
+  Read-only. Short destination strings truncate.
+
+PROPERTY DIRLIST.VALUE
+  Index = Dirs.Value
+  Dirs.Value = 0
+  Zero-based selection; -1 = none.
+
+EVENT DIRLIST.CHANGE
+  SUB Dirs.Change()
+      MsgBox Str$(Dirs.Value)
+  END SUB
+  Native selection notification.
+
+CONTROL FILELIST
+================================================
+  FILELIST Files
+      Pattern = "*.NBS"
+      Width = 120
+  END FILELIST
+  Properties                  Access
+  Left, Top, Width, Height    D/R/W
+  Visible, Enabled            D/R/W
+  TabStop                     D/R
+  Pattern                     D/R/W
+  Value                       R/W
+  Text                        R
+  Path                        D/R/W
+  Methods: Move, Refresh. Events: Change.
+  Native file listing in its stored Path.
+
+PROPERTY FILELIST.PATTERN
+  Pattern = "*.TXT"
+  Files.Pattern = "*.TXT"
+  Filter = Files.Pattern
+  DOS wildcard 1..12 chars; default *.*.
+  Assignment rebuilds only this list using native
+  DlgDirList. Invalid length or path separators
+  leave the previous pattern unchanged.
+
+METHOD FILELIST.REFRESH
+  Files.Refresh()
+  Rebuild list using current Path and Pattern.
+
+PROPERTY FILELIST.PATH
+  Path = "C:\GAMES"
+  Files.Path = "C:\GAMES"
+  Location = Files.Path
+  Absolute DOS path, e.g. C:\ or C:\GAMES.
+  Default is the current DOS directory at startup.
+  A declaration applies after initial listing and
+  before Form.Load. Unavailable paths keep default.
+  Assigning refreshes only this list. Invalid or
+  unavailable paths leave the previous Path.
+  Returns normalized drive and directory; bounded
+  by destination length. Maximum 66 path chars.
+  DOS drive and cwd are restored after listing.
+  For navigation, assign the desired absolute path.
+
+PROPERTY FILELIST.TEXT
+  Selected = Files.Text
+  Displayed filename, or empty if not selected.
+  Read-only. Short destination strings truncate.
+
+PROPERTY FILELIST.VALUE
+  Index = Files.Value
+  Files.Value = 0
+  Zero-based selection; -1 = none.
+
+EVENT FILELIST.CHANGE
+  SUB Files.Change()
+      MsgBox Str$(Files.Value)
+  END SUB
+  Native selection notification.
+
+CONTROL TIMER
+================================================
+  TIMER Clock
+      Interval = 1000
+      Enabled = TRUE
+  END TIMER
+  Nonvisual, native parent-window timer. Default enabled, 1000 ms.
+  Designer: selectable clock icon, including disabled timers. No
+  runtime geometry, no designer drag or resize, no timer execution.
+  Tick handlers use the common deferred event slot.
+
+PROPERTY TIMER.INTERVAL
+  Clock.Interval = 500
+  Delay = Clock.Interval
+  Milliseconds, 55..32767. Invalid runtime values ignored.
+
+PROPERTY TIMER.ENABLED
+  Clock.Enabled = FALSE
+  Running = Clock.Enabled
+  Starts/stops native timer; failed native allocation leaves disabled.
+
+EVENT TIMER.TICK
+  SUB Clock.Tick()
+      MainForm.Caption = "Tick"
+  END SUB
+
+CONTROL LISTBOX
+================================================
+  LISTBOX Choices
+      Left = 8
+      Top = 8
+      Width = 120
+      Height = 65
+      Items = "Red|Green|Blue"
+      Value = 0
+      Sorted = FALSE
+      MultiSelect = FALSE
+  END LISTBOX
+  Native list; Items seeds pipe-delimited entries before Load.
+  Items, Sorted, MultiSelect are declaration-only. Initial Value
+  defaults to -1. Literal limits and native storage apply.
+
+PROPERTY LISTBOX.VALUE
+  Index = Choices.Value
+  Choices.Value = 1
+  Single-select index, zero-based; -1 = no selection.
+  In multiple-selection lists use Selected(index) instead.
+
+PROPERTY LISTBOX.COUNT
+  N = Choices.Count
+  Read-only native item count.
+
+PROPERTY LISTBOX.TEXT
+  Name = Choices.Text
+  Selected text; empty if no current selection. Read-only.
+
+PROPERTY LISTBOX.ITEM$
+  Name = Choices.Item$(0)
+  Read-only indexed item text. Invalid index returns empty.
+  To replace an item, remove and insert; restore selection as needed.
+
+PROPERTY LISTBOX.SELECTED
+  Choices.Selected(0) = TRUE
+  IsSelected = Choices.Selected(0)
+  Multiple-selection state, zero-based index.
+
+METHOD LISTBOX.ADDITEM
+  Choices.AddItem("Orange")
+
+METHOD LISTBOX.INSERTITEM
+  Choices.InsertItem(0, "Violet")
+  Native insertion; index -1 appends.
+
+METHOD LISTBOX.REMOVEITEM
+  Choices.RemoveItem(0)
+
+METHOD LISTBOX.CLEAR
+  Choices.Clear()
+
+EVENT LISTBOX.CHANGE
+  SUB Choices.Change()
+      MainForm.Caption = Choices.Text
+  END SUB
+  Native selection notification, not synthesized by setters.
+
+CONTROL SCROLLBAR
+================================================
+  SCROLLBAR Bar
+      Left = 8
+      Top = 80
+      Width = 120
+      Height = 16
+      Orientation = HORIZONTAL
+      Maximum = 100
+      Value = 0
+      SmallChange = 1
+      LargeChange = 10
+  END SCROLLBAR
+  Native horizontal or vertical scrollbar. Orientation and change
+  increments are declaration-only; increments 1..255.
+
+PROPERTY SCROLLBAR.MAXIMUM
+  Bar.Maximum = 200
+  Limit = Bar.Maximum
+  Range 0..32767, default 100. Negative writes ignored.
+
+PROPERTY SCROLLBAR.VALUE
+  Bar.Value = 50
+  Position = Bar.Value
+  Clamped to 0..Maximum.
+
+EVENT SCROLLBAR.CHANGE
+  SUB Bar.Change()
+      MainForm.Caption = Str$(Bar.Value)
+  END SUB
+  User arrows, page, thumb and endpoint changes; only when changed.
+  Programmatic setters do not synthesize Change.
+
+CONTROL PICTUREBOX
+================================================
+  PICTUREBOX ImageBox
+      Left = 8
+      Top = 8
+      Width = 108
+      Height = 58
+      Picture = "PIC78.BMP"
+  END PICTUREBOX
+  Native child window. One cached GDI monochrome bitmap per control.
+  Top-left native pixel size; excess pixels are clipped, not stretched.
+  Shared geometry, Visible and Enabled members apply.
+  The Form Designer displays a bordered placeholder, not live pixels.
+
+PROPERTY PICTUREBOX.PICTURE
+  Picture = "PIC78.BMP"
+  Declaration only: literal.
+
+METHOD PICTUREBOX.LOADPICTURE
+  ImageBox.LoadPicture("PIC78.BMP")
+  ImageBox.LoadPicture(PathName)
+  STRING filename subset; no resource ID overload.
+  Path is relative to the application's current DOS directory.
+  Windows BMP, 40-byte BITMAPINFOHEADER, 1 plane, 1 bit per pixel,
+  uncompressed, positive width and height, black/white palette.
+  Either palette order; bottom-up rows converted to native DDB layout.
+  One temporary native memory block, up to 65520 bytes of DDB data.
+  Bad/missing file or allocation failure preserves previous picture.
+  Empty string clears. Colour, COREHEADER, top-down BMP and stretch
+  are not implemented. Bitmaps also require the native GDI capacity.
+
+PROPERTY PICTUREBOX.PICTUREWIDTH
+  W = ImageBox.PictureWidth
+  Read-only bitmap width in pixels; zero when empty.
+
+PROPERTY PICTUREBOX.PICTUREHEIGHT
+  H = ImageBox.PictureHeight
+  Read-only bitmap height in pixels; zero when empty.
+
+METHOD PICTUREBOX.CLEAR
+  ImageBox.Clear()
+  Invalidates the child and restores its cached bitmap or background.
+  Does not dispose of the bitmap.
+
+EVENT PICTUREBOX.MOUSEDOWN
+  SUB ImageBox.MouseDown(Button AS INTEGER, Shift AS INTEGER, X AS INTEGER, Y AS INTEGER)
+      ...
+  END SUB
+  Use all four INTEGER arguments on the same source line.
+  Button: 1 left, 2 right, 4 middle. Shift mask: 1 Shift,
+  2 Ctrl, 4 Alt. Signed client pixel coordinates X, Y.
+  Native capture begins on press and ends on final release/cancel.
+  Deferred through the existing event slot; MouseMove and MouseUp
+  are not supported in this subset.
+
+PROPERTY SYSTEM.MOUSEX
+PROPERTY SYSTEM.MOUSEY
+PROPERTY SYSTEM.MOUSEBUTTONS
+  Read-only global MouseX, MouseY, MouseButtons (no object prefix).
+  Last recorded client mouse coordinates and held-button bit mask.
+  Initially zero; SUB-startup applications have no message loop.
+  Prefer the four MouseDown parameters for picture-local coordinates.
+
+CONTROL MENU
+================================================
+  MENU MainMenu
+      SUBMENU FileMenu, "&File"
+          MENUITEM FirstItem, "&First"
+          SEPARATOR
+          MENUITEM SecondItem, "&Second"
+      END SUBMENU
+  END MENU
+  One native menu in the startup FORM.
+
+CONTROL SUBMENU
+  SUBMENU Name, "caption"
+      MENUITEM ItemName, "caption"
+  END SUBMENU
+  Top-level heading. & mnemonic on Windows 2+.
+  Windows 1 strips ampersands.
+
+CONTROL MENUITEM
+  MENUITEM ItemName, "caption"
+  Native command. Event: Click.
+
+EVENT MENUITEM.CLICK
+  SUB FirstItem.Click()
+      MsgBox "First"
+  END SUB
+
+STATEMENT SEPARATOR
+  SEPARATOR
+  Native separator between menu commands.
+
+NETWORKING
+  NETWORK and COMPORT are not supported in this release.
+  Use Shell / ShellWait to invoke separately installed LiteLink Windows
+  utilities when required. No network DAT or INI is needed by Micro.

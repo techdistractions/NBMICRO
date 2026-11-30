@@ -1,0 +1,54 @@
+TARGET MICROWIN
+GLOBAL Saved AS STRING * 24
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Native members"
+    Width = 240
+    Height = 160
+    TEXTBOX Editor
+        Text = "Type here"
+        Left = 8
+        Top = 8
+        Width = 200
+    END TEXTBOX
+    LABEL Status
+        Caption = "Ready"
+        Left = 8
+        Top = 34
+        Width = 200
+    END LABEL
+    CHECKBOX Check1
+        Caption = "Check me"
+        Left = 8
+        Top = 56
+        Width = 100
+    END CHECKBOX
+    RADIO Radio1
+        Caption = "Radio"
+        Left = 8
+        Top = 78
+        Width = 100
+    END RADIO
+    BUTTON ClearButton
+        Caption = "Clear"
+        Left = 116
+        Top = 56
+        Width = 80
+    END BUTTON
+END FORM
+SUB MainForm.Load()
+    Saved = MainForm.Caption
+    Status.Caption = Saved
+END SUB
+SUB Editor.Change()
+    Status.Caption = Editor.Text
+END SUB
+SUB Check1.Click()
+    Check1.Value = 1 - Check1.Value
+END SUB
+SUB Radio1.Click()
+    Radio1.Value = 1 - Radio1.Value
+END SUB
+SUB ClearButton.Click()
+    Editor.Text = ""
+END SUB

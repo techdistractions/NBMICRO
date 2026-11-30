@@ -1,0 +1,33 @@
+TARGET MICROWIN
+GLOBAL Scores(5) AS INTEGER
+DIM Report AS STRING * 40
+STARTUP SUB Main
+SUB Main()
+    LOCAL I AS INTEGER
+    LOCAL Total AS INTEGER
+
+    FOR I = 0 TO 5
+        Scores(I) = I * I
+        Total = Total + Scores(I)
+    NEXT I
+    Report = UCase$(Trim$("  total  ")) + ": " + Str$(Total)
+    IF Report = "TOTAL: 55" AND Factorial(5) = 120 THEN
+        ShowResult(Total)
+    ELSE
+        MsgBox "FAIL"
+    END IF
+END SUB
+SUB ShowResult(BYVAL Value AS INTEGER)
+    LOCAL Result AS INTEGER
+    Result = Value + 1
+    MsgBox Left$("PASS!", 4) + " " + Str$(Result)
+END SUB
+FUNCTION Factorial(N AS INTEGER) AS INTEGER
+    LOCAL Previous AS INTEGER
+    IF N <= 1 THEN
+        Factorial = 1
+    ELSE
+        Previous = Factorial(N - 1)
+        Factorial = N * Previous
+    END IF
+END FUNCTION

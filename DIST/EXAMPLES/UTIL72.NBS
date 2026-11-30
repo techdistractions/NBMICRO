@@ -1,0 +1,9 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+    RANDOMIZE 123
+    MsgBox "Random: " + Str$(Rnd())
+    MsgBox Str$(Max(Abs(-12), 2))
+    MsgBox Date$ + " " + Time$
+    MsgBox CurDir$
+END SUB

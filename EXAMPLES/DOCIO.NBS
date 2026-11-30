@@ -1,0 +1,49 @@
+TARGET MICROWIN
+GLOBAL Doc AS STRING * 28672
+STARTUP SUB Main
+SUB Main()
+LOCAL Opened AS INTEGER
+LOCAL Phase AS INTEGER
+LOCAL AtEnd AS INTEGER
+ON ERROR GOTO CopyFail
+OPEN "README.TXT" FOR INPUT AS #1
+Opened=1
+Doc=INPUT$(28672,#1)
+AtEnd=EOF(1)
+Opened=0
+CLOSE #1
+IF AtEnd=0 THEN
+MsgBox "Document too large"
+GOTO CopyDone
+END IF
+ON ERROR GOTO CopyFail
+Phase = 1
+OPEN "COPY.TXT" FOR INPUT AS #1
+Phase = 0
+CLOSE #1
+MsgBox "File exists"
+GOTO CopyDone
+CopyCreate:
+Phase = 0
+OPEN "COPY.TXT" FOR OUTPUT AS #1
+Opened = 1
+PRINT #1, Doc;
+Opened = 0
+CLOSE #1
+MsgBox "Text copied"
+GOTO CopyDone
+CopyFail:
+IF Phase = 1 AND ERR = 53 THEN
+RESUME CopyCreate
+END IF
+MsgBox "File error " + Str$(ERR)
+RESUME CopyCleanup
+CopyCleanup:
+Phase = 0
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+CopyDone:
+ON ERROR GOTO 0
+END SUB

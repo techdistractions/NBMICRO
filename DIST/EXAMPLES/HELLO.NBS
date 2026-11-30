@@ -1,0 +1,6 @@
+TARGET MICROWIN
+STARTUP SUB Main
+
+SUB Main()
+    MsgBox "Hello from NowBasic Micro!"
+END SUB

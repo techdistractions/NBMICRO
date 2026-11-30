@@ -1,0 +1,46 @@
+TARGET MICROWIN
+GLOBAL Count AS INTEGER
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Native controls"
+    Width = 250
+    Height = 160
+    LABEL StatusLabel
+        Caption = "Ready"
+        Left = 8
+        Top = 8
+        Width = 180
+        Height = 18
+    END LABEL
+    TEXTBOX NameBox
+        Text = ""
+        Left = 8
+        Top = 28
+        Width = 180
+    END TEXTBOX
+    CHECKBOX Check1
+        Caption = "Check me"
+        Left = 8
+        Top = 52
+        Width = 180
+    END CHECKBOX
+    RADIO Radio1
+        Caption = "Select me"
+        Left = 8
+        Top = 76
+        Width = 180
+    END RADIO
+END FORM
+SUB MainForm.Load()
+    NameBox.Text = "Loaded"
+    StatusLabel.Caption = "Ready"
+END SUB
+SUB Check1.Click()
+    Count = 1 - Count
+    Check1.Value = Count
+    StatusLabel.Caption = Str$(Count)
+END SUB
+SUB Radio1.Click()
+    Radio1.Value = 1
+    MainForm.Caption = "Selected"
+END SUB

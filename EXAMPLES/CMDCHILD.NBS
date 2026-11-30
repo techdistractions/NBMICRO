@@ -1,0 +1,22 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+LOCAL Opened AS INTEGER
+ON ERROR GOTO ChildFail
+OPEN "ARGS.OUT" FOR OUTPUT AS #1
+Opened = 1
+PRINT #1, Command$;
+Opened = 0
+CLOSE #1
+GOTO ChildDone
+ChildFail:
+MsgBox "File error " + Str$(ERR)
+RESUME ChildCleanup
+ChildCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+ChildDone:
+ON ERROR GOTO 0
+END SUB

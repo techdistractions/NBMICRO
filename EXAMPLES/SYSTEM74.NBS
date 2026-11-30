@@ -1,0 +1,8 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+    MsgBox "Windows: " + Str$(WINVER)
+    MsgBox "Screen: " + Str$(ScreenWidth) + "x" + Str$(ScreenHeight)
+    MsgBox "Depth: " + Str$(ScreenDepth)
+    MsgBox "Free bytes: " + Str$(FreeMem)
+END SUB

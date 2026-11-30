@@ -1,0 +1,23 @@
+TARGET MICROWIN
+GLOBAL P AS INTEGER
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Selection test"
+    TEXTBOX Doc
+        Text = "Hello world"
+        Left = 8
+        Top = 8
+        Width = 180
+        Height = 20
+    END TEXTBOX
+    BUTTON Pick
+        Caption = "Select"
+        Top = 36
+    END BUTTON
+END FORM
+SUB Pick.Click()
+    Doc.SelStart = 6
+    Doc.SelLength = 5
+    P = Doc.SelStart + Doc.SelLength
+    MsgBox Str$(P)
+END SUB

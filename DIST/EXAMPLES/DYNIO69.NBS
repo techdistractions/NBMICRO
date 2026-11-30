@@ -1,0 +1,25 @@
+TARGET MICROWIN
+DIM Document AS STRING
+STARTUP SUB Main
+SUB Main()
+LOCAL Opened AS INTEGER
+ON ERROR GOTO DynFail
+OPEN "A.TXT" FOR INPUT AS #1
+Opened = 1
+Document = INPUT$(32767, #1)
+MsgBox Str$(Len(Document))
+MsgBox Document
+Opened = 0
+CLOSE #1
+GOTO DynDone
+DynFail:
+MsgBox "File error " + Str$(ERR)
+RESUME DynCleanup
+DynCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+DynDone:
+ON ERROR GOTO 0
+END SUB

@@ -1,0 +1,19 @@
+# Private development tooling and local build outputs.
+/TOOLS/
+/MAKE.BAT
+/MAKE.LOCAL*
+/BUILD/
+/OUTPUT*.ZIP
+/OUTPUT*.zip
+/NBMICRO_HANDOVER_*.ZIP
+/AUDIT.BAT
+/HANDOVER.BAT
+__pycache__/
+*.py
+*.pyc
+*.log
+*.LOG
+*.avi
+*.AVI
+*.img
+*.IMG

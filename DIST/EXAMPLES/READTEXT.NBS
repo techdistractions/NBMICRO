@@ -1,0 +1,24 @@
+TARGET MICROWIN
+GLOBAL Result AS STRING * 5
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Live EDIT read"
+    TEXTBOX Doc
+        Text = "Hello world"
+        Left = 8
+        Top = 8
+        Width = 180
+        Height = 20
+    END TEXTBOX
+    BUTTON TestButton
+        Caption = "Read"
+        Left = 8
+        Top = 36
+        Width = 64
+        Height = 24
+    END BUTTON
+END FORM
+SUB TestButton.Click()
+    Result = Doc.Text
+    MsgBox Result
+END SUB

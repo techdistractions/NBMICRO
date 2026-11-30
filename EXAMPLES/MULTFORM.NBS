@@ -1,0 +1,103 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Style = WINDOW
+    Caption = "Multi-form test"
+    Width = 250
+    Height = 180
+    BackColor = RGB(224, 240, 255)
+    BUTTON OpenWindow
+        Caption = "&Window"
+        Left = 8
+        Top = 8
+    END BUTTON
+    BUTTON OpenDialog
+        Caption = "&Dialog"
+        Left = 8
+        Top = 40
+    END BUTTON
+    BUTTON OpenPopup
+        Caption = "&Popup"
+        Left = 8
+        Top = 72
+    END BUTTON
+    BUTTON OpenChild
+        Caption = "&Child"
+        Left = 8
+        Top = 104
+    END BUTTON
+END FORM
+FORM SecondForm
+    Style = WINDOW
+    Caption = "Resizable window"
+    Visible = FALSE
+    Resizable = TRUE
+    SystemMenu = TRUE
+    MinButton = TRUE
+    MaxButton = TRUE
+    BackColor = RGB(255, 240, 224)
+    BUTTON CloseWindow
+        Caption = "&Hide"
+    END BUTTON
+END FORM
+FORM DialogForm
+    Style = DIALOG
+    Owner = MainForm
+    Caption = "Fixed dialog"
+    Visible = FALSE
+    Resizable = FALSE
+    MinButton = FALSE
+    MaxButton = FALSE
+    BackColor = RGB(240, 255, 224)
+    BUTTON CloseDialog
+        Caption = "&Hide"
+    END BUTTON
+END FORM
+FORM PopupForm
+    Style = POPUP
+    Owner = MainForm
+    Caption = "Owned popup"
+    Visible = FALSE
+    BackColor = RGB(240, 224, 255)
+    BUTTON ClosePopup
+        Caption = "&Hide"
+    END BUTTON
+END FORM
+FORM ChildForm
+    Style = CHILD
+    Owner = MainForm
+    Caption = "Child"
+    Left = 120
+    Top = 12
+    Width = 100
+    Height = 100
+    Visible = FALSE
+    BackColor = RGB(255, 255, 224)
+    BUTTON CloseChild
+        Caption = "&Hide"
+    END BUTTON
+END FORM
+SUB OpenWindow.Click()
+    SecondForm.Visible = TRUE
+END SUB
+SUB OpenDialog.Click()
+    DialogForm.Visible = TRUE
+END SUB
+SUB OpenPopup.Click()
+    PopupForm.Visible = TRUE
+END SUB
+SUB OpenChild.Click()
+    ChildForm.Visible = TRUE
+END SUB
+SUB CloseWindow.Click()
+    SecondForm.Visible = FALSE
+END SUB
+SUB CloseDialog.Click()
+    DialogForm.Visible = FALSE
+END SUB
+SUB ClosePopup.Click()
+    PopupForm.Visible = FALSE
+END SUB
+SUB CloseChild.Click()
+    ChildForm.Visible = FALSE
+END SUB

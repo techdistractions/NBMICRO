@@ -1,0 +1,25 @@
+TARGET MICROWIN
+DIM Values() AS SINGLE
+DIM I AS INTEGER
+STARTUP SUB Main
+SUB Main()
+    LOCAL ResultText AS STRING
+
+
+    REDIM Values(4)
+    FOR I = 0 TO 4
+        Values(I) = CSNG(I) * 1.25
+    NEXT I
+    ResultText = Sequence(3)
+    ResultText = ResultText + ": "
+    ResultText = ResultText + Str$(Values(4))
+    MsgBox ResultText
+    ERASE Values
+END SUB
+FUNCTION Sequence(N AS INTEGER) AS STRING
+    IF N > 0 THEN
+        Sequence = Str$(N) + Sequence(N - 1)
+    ELSE
+        Sequence = "0"
+    END IF
+END FUNCTION

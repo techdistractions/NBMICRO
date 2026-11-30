@@ -1,0 +1,31 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Micro EDIT test"
+    Width = 260
+    Height = 170
+    TEXTBOX Doc
+        Text = "one two one"
+        Left = 8
+        Top = 8
+        Width = 224
+        Height = 90
+        Multiline = TRUE
+        VScroll = TRUE
+        HScroll = TRUE
+        WordWrap = FALSE
+    END TEXTBOX
+    BUTTON TestButton
+        Caption = "Test"
+        Left = 8
+        Top = 104
+        Width = 64
+        Height = 24
+    END BUTTON
+END FORM
+SUB TestButton.Click()
+    Doc.Cut()
+    Doc.Copy()
+    Doc.Paste()
+    MsgBox Str$(InStr(2,"one two one","two"))
+END SUB

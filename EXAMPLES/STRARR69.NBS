@@ -1,0 +1,19 @@
+TARGET MICROWIN
+DIM Names(1) AS STRING
+DIM Entries() AS STRING
+STARTUP SUB Main
+SUB Main()
+
+
+    Names(0) = "Alpha"
+    Names(1) = "Beta"
+    REDIM Entries(1)
+    Entries(0) = UCase$(Names(0)) + "!"
+    Entries(1) = Names(1)
+    REDIM PRESERVE Entries(3)
+    MsgBox Entries(0)
+    MsgBox Entries(1)
+    MsgBox Str$(UBound(Entries))
+    ERASE Entries
+    MsgBox Entries(0)
+END SUB

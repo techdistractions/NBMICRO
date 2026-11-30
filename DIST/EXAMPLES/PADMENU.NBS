@@ -1,0 +1,188 @@
+TARGET MICROWIN
+GLOBAL Doc AS STRING * 28672
+GLOBAL Path AS STRING * 127
+GLOBAL Q AS STRING * 80
+GLOBAL Confirm AS STRING * 2
+GLOBAL P AS INTEGER
+STARTUP FORM Pad
+FORM Pad
+Caption="MiniPad - menu edition"
+Width=320
+Height=175
+TEXTBOX Editor
+    MaxLength = 28672
+Left=0
+Top=0
+Width=300
+Height=130
+Multiline=TRUE
+VScroll=TRUE
+HScroll=TRUE
+WordWrap=FALSE
+NoHideSel=TRUE
+END TEXTBOX
+MENU MainMenu
+SUBMENU FileMenu, "&File"
+MENUITEM NewItem, "&New"
+MENUITEM OpenItem, "&Open"
+MENUITEM SaveItem, "&Save New"
+END SUBMENU
+SUBMENU EditMenu, "&Edit"
+MENUITEM CutItem, "Cu&t"
+MENUITEM CopyItem, "&Copy"
+MENUITEM PasteItem, "&Paste"
+MENUITEM FindItem, "&Find"
+MENUITEM NextItem, "Find &Next"
+END SUBMENU
+END MENU
+END FORM
+SUB Pad.Load()
+Editor.Move(0,0,Pad.ClientWidth,Pad.ClientHeight)
+Editor.SetFocus()
+END SUB
+SUB Pad.Resize()
+IF Pad.ClientHeight > 0 THEN
+Editor.Move(0,0,Pad.ClientWidth,Pad.ClientHeight)
+END IF
+END SUB
+SUB NewItem.Click()
+Doc=Editor.Text
+IF Len(Doc)>0 THEN
+Path=InputBox$("Discard text? Enter 1 to confirm:")
+IF Len(Path)=1 THEN
+IF Val(Path)=1 THEN
+Editor.Text=""
+END IF
+END IF
+END IF
+Editor.SetFocus()
+END SUB
+SUB OpenItem.Click()
+LOCAL Opened AS INTEGER
+LOCAL AtEnd AS INTEGER
+ON ERROR GOTO MenuOpenFail
+Path=InputBox$("Open file:")
+IF Len(Path)=0 THEN
+GOTO MenuOpenDone
+END IF
+Doc=Editor.Text
+P=1
+IF Len(Doc)>0 THEN
+Confirm=InputBox$("Discard text? Enter 1 to confirm:")
+P=0
+IF Len(Confirm)=1 THEN
+P=Val(Confirm)
+END IF
+END IF
+IF P=1 THEN
+OPEN Path FOR INPUT AS #1
+Opened=1
+Doc=INPUT$(28672,#1)
+AtEnd=EOF(1)
+Opened=0
+CLOSE #1
+IF AtEnd=1 THEN
+Editor.Text=Doc
+ELSE
+MsgBox "Document too large"
+END IF
+END IF
+GOTO MenuOpenDone
+MenuOpenFail:
+MsgBox "File error " + Str$(ERR)
+RESUME MenuOpenCleanup
+MenuOpenCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+MenuOpenDone:
+ON ERROR GOTO 0
+Editor.SetFocus()
+END SUB
+SUB SaveItem.Click()
+LOCAL Opened AS INTEGER
+LOCAL Phase AS INTEGER
+Path=InputBox$("Save new file:")
+IF Len(Path)=0 THEN
+GOTO MenuSaveDone
+END IF
+Doc=Editor.Text
+IF Len(Doc)>=28672 THEN
+MsgBox "Document too large"
+GOTO MenuSaveDone
+END IF
+ON ERROR GOTO MenuSaveFail
+Phase = 1
+OPEN Path FOR INPUT AS #1
+Phase = 0
+CLOSE #1
+MsgBox "File exists"
+GOTO MenuSaveDone
+MenuSaveCreate:
+Phase = 0
+OPEN Path FOR OUTPUT AS #1
+Opened = 1
+PRINT #1, Doc;
+Opened = 0
+CLOSE #1
+MsgBox "Saved"
+GOTO MenuSaveDone
+MenuSaveFail:
+IF Phase = 1 AND ERR = 53 THEN
+RESUME MenuSaveCreate
+END IF
+MsgBox "File error " + Str$(ERR)
+RESUME MenuSaveCleanup
+MenuSaveCleanup:
+Phase = 0
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+MenuSaveDone:
+ON ERROR GOTO 0
+Editor.SetFocus()
+END SUB
+SUB CutItem.Click()
+Editor.Cut()
+END SUB
+SUB CopyItem.Click()
+Editor.Copy()
+END SUB
+SUB PasteItem.Click()
+Editor.Paste()
+END SUB
+SUB FindItem.Click()
+Path=InputBox$("Find text:")
+IF Len(Path)>0 THEN
+Q=Path
+Doc=Editor.Text
+P=InStr(Doc,Q)
+IF P>0 THEN
+Editor.SelLength=0
+Editor.SelStart=P-1
+Editor.SelLength=Len(Q)
+Editor.ScrollToCaret()
+ELSE
+MsgBox "Not found"
+END IF
+END IF
+Editor.SetFocus()
+END SUB
+SUB NextItem.Click()
+IF Len(Q)>0 THEN
+Doc=Editor.Text
+P=InStr(Editor.SelStart+2,Doc,Q)
+IF P=0 THEN
+P=InStr(Doc,Q)
+END IF
+IF P>0 THEN
+Editor.SelLength=0
+Editor.SelStart=P-1
+Editor.SelLength=Len(Q)
+Editor.ScrollToCaret()
+END IF
+END IF
+Editor.SetFocus()
+END SUB

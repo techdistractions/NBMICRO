@@ -1,0 +1,5 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+    MsgBox Command$
+END SUB

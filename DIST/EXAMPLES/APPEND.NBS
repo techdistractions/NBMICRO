@@ -1,0 +1,23 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+LOCAL Opened AS INTEGER
+ON ERROR GOTO AppendFail
+OPEN "NOTES.TXT" FOR APPEND AS #1
+Opened = 1
+PRINT #1, "Another entry"
+Opened = 0
+CLOSE #1
+MsgBox "Entry added"
+GOTO AppendDone
+AppendFail:
+MsgBox "File error " + Str$(ERR)
+RESUME AppendCleanup
+AppendCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+AppendDone:
+ON ERROR GOTO 0
+END SUB

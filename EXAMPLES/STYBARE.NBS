@@ -1,0 +1,22 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "STYBARE"
+    Width = 250
+    Height = 150
+    Resizable = FALSE
+    SystemMenu = FALSE
+    MinButton = FALSE
+    MaxButton = FALSE
+    BackColor = Default
+    BUTTON TestButton
+        Caption = "&Test && Copy"
+        Left = 8
+        Top = 8
+        Width = 120
+        Height = 24
+    END BUTTON
+END FORM
+SUB TestButton.Click()
+    MsgBox "Clicked"
+END SUB

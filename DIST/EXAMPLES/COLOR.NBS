@@ -1,0 +1,20 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+
+FORM MainForm
+    Caption = "Micro Color"
+    Width = 240
+    Height = 160
+    BackColor = RGB(255, 255, 255)
+END FORM
+
+SUB MainForm.Paint()
+    MainForm.ForeColor = RGB(255, 0, 0)
+    MainForm.Line(10, 10, 100, 90)
+    MainForm.Rectangle(12, 12, 40, 35, 1)
+    MainForm.ForeColor = RGB(0, 128, 255)
+    MainForm.PSet(8, 8)
+    MainForm.Circle(140, 50, 20, 1)
+    MainForm.ForeColor = RGB(0, 0, 0)
+    MainForm.Ellipse(72, 12, 108, 35)
+END SUB

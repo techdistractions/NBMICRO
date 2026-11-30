@@ -1,0 +1,52 @@
+TARGET MICROWIN
+GLOBAL Location AS STRING * 68
+GLOBAL Selected AS STRING * 16
+STARTUP FORM Browser
+FORM Browser
+    Caption = "Directory browser"
+    Width = 300
+    Height = 170
+    DIRLIST Folders
+        Left = 6
+        Top = 6
+        Width = 130
+        Height = 90
+    END DIRLIST
+    FILELIST Files
+        Left = 142
+        Top = 6
+        Width = 140
+        Height = 90
+    END FILELIST
+    TEXTBOX PathBox
+        Left = 6
+        Top = 102
+        Width = 200
+    END TEXTBOX
+    BUTTON GoButton
+        Caption = "&Go"
+        Left = 212
+        Top = 102
+        Width = 70
+    END BUTTON
+    LABEL Status
+        Left = 6
+        Top = 128
+        Width = 276
+    END LABEL
+END FORM
+SUB Browser.Load()
+    Location = Folders.Path
+    PathBox.Text = Location
+END SUB
+SUB GoButton.Click()
+    Location = PathBox.Text
+    Folders.Path = Location
+    Location = Folders.Path
+    Files.Path = Location
+    PathBox.Text = Location
+END SUB
+SUB Files.Change()
+    Selected = Files.Text
+    Status.Caption = Selected
+END SUB

@@ -1,0 +1,57 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+LOCAL Result AS INTEGER
+LOCAL Opened AS INTEGER
+LOCAL Phase AS INTEGER
+ON ERROR GOTO SafeFail
+Phase = 1
+OPEN "SAFE.TMP" FOR INPUT AS #1
+Phase = 0
+CLOSE #1
+MsgBox "File exists"
+GOTO SafeDone
+SafeCreate:
+Phase = 0
+OPEN "SAFE.TMP" FOR OUTPUT AS #1
+Opened = 1
+PRINT #1, "New document";
+Opened = 0
+CLOSE #1
+IF FileExists("SAFE.TXT")=1 THEN
+Result=FileRename("SAFE.TXT","SAFE.BAK")
+IF Result=1 THEN
+Result=FileRename("SAFE.TMP","SAFE.TXT")
+IF Result=1 THEN
+MsgBox "Saved; backup kept"
+ELSE
+Result=FileRename("SAFE.BAK","SAFE.TXT")
+MsgBox "Replace failed; check TMP/BAK"
+END IF
+ELSE
+MsgBox "Backup failed; temp kept"
+END IF
+ELSE
+Result=FileRename("SAFE.TMP","SAFE.TXT")
+IF Result=1 THEN
+MsgBox "Saved new file"
+ELSE
+MsgBox "Rename failed; temp kept"
+END IF
+END IF
+GOTO SafeDone
+SafeFail:
+IF Phase = 1 AND ERR = 53 THEN
+RESUME SafeCreate
+END IF
+MsgBox "File error " + Str$(ERR)
+RESUME SafeCleanup
+SafeCleanup:
+Phase = 0
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+SafeDone:
+ON ERROR GOTO 0
+END SUB

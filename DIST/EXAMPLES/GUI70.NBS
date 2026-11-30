@@ -1,0 +1,29 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Dynamic text test"
+    Width = 240
+    Height = 120
+    TEXTBOX Doc
+        Text = "Type here"
+        Left = 8
+        Top = 8
+        Width = 210
+        Height = 24
+    END TEXTBOX
+    BUTTON TestButton
+        Caption = "&Test"
+        Left = 8
+        Top = 40
+        Width = 80
+        Height = 24
+    END BUTTON
+END FORM
+SUB TestButton.Click()
+    LOCAL S AS STRING
+    S = Doc.Text
+    MsgBox Echo(S)
+END SUB
+FUNCTION Echo(S AS STRING) AS STRING
+    Echo = S
+END FUNCTION
