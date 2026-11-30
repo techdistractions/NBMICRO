@@ -1,0 +1,128 @@
+{
+  "font_ne3_data_offset": 18,
+  "version": "0.0.124",
+  "native_edit_only": false,
+  "legacy_host_header": false,
+  "host3": {
+    "file_bytes": 53984,
+    "sha256": "c5faa032fb523abb89ce18bee709d1c99e8cce2616e988a52fba9f5f21a0cd21",
+    "expected_windows_version": "3.00",
+    "resident_module": "NBMICR3",
+    "icon_bytes": 784,
+    "native_status": "NOT RUN"
+  },
+  "assembler": "gnu",
+  "legacy_layout": false,
+  "host": {
+    "code_bytes": 41184,
+    "data_bytes": 10697,
+    "data_offset": 42192,
+    "data_minalloc": 59766,
+    "fixups": 81,
+    "fixup_sites": 164,
+    "chained_fixups": true,
+    "file_bytes": 54240,
+    "stack_bytes": 4096,
+    "icon_bytes": 1040,
+    "icon_offset": 53200,
+    "expanded_data_bytes": 16925,
+    "host_data_pack_bytes": 10670,
+    "host_data_pack_start": 19,
+    "host_data_pack_saved": 6228,
+    "host_data_pack_version": 3
+  },
+  "generated_template": {
+    "code_bytes": 81,
+    "data_bytes": 34,
+    "data_offset": 1472,
+    "data_minalloc": 34,
+    "fixups": 4,
+    "fixup_sites": 4,
+    "chained_fixups": false,
+    "file_bytes": 2560,
+    "stack_bytes": 2048,
+    "icon_bytes": 1040,
+    "icon_offset": 1520
+  },
+  "diagnostic": {
+    "code_bytes": 41323,
+    "data_bytes": 33356,
+    "data_offset": 42336,
+    "data_minalloc": 59810,
+    "fixups": 81,
+    "fixup_sites": 164,
+    "chained_fixups": true,
+    "file_bytes": 77040,
+    "stack_bytes": 4096,
+    "icon_bytes": 1040,
+    "icon_offset": 76000,
+    "expanded_data_bytes": 33356,
+    "host_data_pack_bytes": 0,
+    "host_data_pack_start": 19,
+    "host_data_pack_saved": 0,
+    "host_data_pack_version": 0
+  },
+  "diagnostic_sha256": "3ce83399dcc9d0e7a5542bb812ab012ecbd2ada111cda937513262ee0cb7b297",
+  "native_status": "NOT RUN",
+  "host_sha256": "40fad1335cf581490af72cb5f9908628a9906f795fde65b67a434b58c12753cb",
+  "reference_sha256": "f89ac127818ecd7d49c6ab4f5f0f1d51b69ed9c4b11f4568e0d33220c0649e69",
+  "template_payload_file_offset": 1505,
+  "host_template_data_offset": 40310,
+  "export_kind": "dynamic",
+  "workspace_file_backed": false,
+  "source_file_backed": false,
+  "packed_header_bytes": 271,
+  "packed_icon_bytes": 258,
+  "export_constants": {
+    "CODEOFF": 1344,
+    "PREFIXLEN": 53,
+    "STMTLEN": 23,
+    "TAILLEN": 5,
+    "MSGPTR": 5,
+    "MSGFIX": 17,
+    "DATAPREFIXLEN": 33,
+    "MAXOUT": 19456,
+    "CODECAP": 15360,
+    "POOLCAP": 2048,
+    "STMTBYTES": 16582,
+    "TAILBYTES": 16605,
+    "STARTFIX": 16610,
+    "DATAPREFIX": 16634,
+    "TEXTPOOL": 57270,
+    "HEADERPACK": 16311,
+    "SEEDLEN": 1397,
+    "TEMPLATE": 40310,
+    "ICONPACK": 16667,
+    "ICONLEN": 1040
+  },
+  "raw_fragments": {
+    "FORM": {
+      "raw_bytes": 2335,
+      "raw_sha256": "20373ed1993bd2bf43958eaefb4ae760fc8374fd17fbcda18b25fc7640d9b21b"
+    },
+    "GFX": {
+      "raw_bytes": 459,
+      "raw_sha256": "0685ecf02b5421e235fea044a345506fcde3bc68f2d9f7f25180edfd0601ca94"
+    },
+    "FIO": {
+      "raw_bytes": 392,
+      "raw_sha256": "8c621b2f540dcd5750679763e393a3c5d8e23c17952ff70e44946880ddd26f82"
+    },
+    "SHELL": {
+      "raw_bytes": 367,
+      "raw_sha256": "d48c6fd3da7a6c540056dfa0b72b538799d004ae836c3e60599da937425a131e"
+    },
+    "BIN": {
+      "raw_bytes": 484,
+      "raw_sha256": "8d82330110ce3fd6084a1c19ed1c6dc8282e511f6b65b58f5ba5b20f979d8d3a"
+    }
+  },
+  "packed_fragments": {
+    "PIC": {
+      "raw_bytes": 1145,
+      "packed_bytes": 1005,
+      "raw_sha256": "0e324a68698b0b9db0bd67080602ddd8b93c779bfc3ee3c952c43760c44998b5",
+      "packed_sha256": "a1df23e0510cf4d1f6263d1f19368d425e76df5b77399f2049284c33e36ae8d2"
+    }
+  }
+}

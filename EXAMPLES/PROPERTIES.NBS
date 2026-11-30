@@ -1,0 +1,31 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Native properties"
+    BackColor = RGB(224, 240, 255)
+    Visible = TRUE
+    Enabled = TRUE
+    LABEL Status
+        Caption = "Status"
+        Visible = FALSE
+    END LABEL
+    TEXTBOX Doc
+        Left = 8
+        Top = 32
+        Text = "Native EDIT"
+        Enabled = FALSE
+        TabStop = FALSE
+    END TEXTBOX
+    BUTTON Go
+        Left = 8
+        Top = 64
+        Caption = "Enable"
+        TabStop = TRUE
+    END BUTTON
+END FORM
+SUB Go.Click()
+    Status.Visible = TRUE
+    Doc.Enabled = 2 - 1
+    MainForm.Visible = TRUE
+    MainForm.Enabled = TRUE
+END SUB

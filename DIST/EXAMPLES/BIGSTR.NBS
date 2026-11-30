@@ -1,0 +1,8 @@
+TARGET MICROWIN
+GLOBAL Document AS STRING * 28672
+STARTUP SUB Main
+SUB Main()
+    Document = "Large strings occupy RAM, not disk space."
+    MsgBox Document
+    MsgBox Str$(Len(Document))
+END SUB

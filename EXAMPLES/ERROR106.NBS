@@ -1,0 +1,15 @@
+TARGET MICROWIN
+GLOBAL ErrorNumber AS INTEGER
+STARTUP SUB Main
+SUB Main()
+    ON ERROR GOTO Handler
+    ERROR 42
+    MsgBox "Resumed; ERR = " + Str$(ERR)
+    GOTO Done
+Handler:
+    ErrorNumber = Err.Number
+    MsgBox "Trapped: " + Str$(ErrorNumber)
+    RESUME NEXT
+Done:
+    ON ERROR GOTO 0
+END SUB

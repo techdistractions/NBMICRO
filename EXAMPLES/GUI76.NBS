@@ -1,0 +1,41 @@
+TARGET MICROWIN
+GLOBAL W AS INTEGER
+GLOBAL S AS INTEGER
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Live geometry"
+    Width = 260
+    Height = 160
+    TEXTBOX Editor
+        Left = 8
+        Top = 8
+        Width = 170
+        Height = 20
+        Text = "Hello"
+    END TEXTBOX
+    CHECKBOX Check1
+        Caption = "Checked"
+        Top = 34
+        Value = 1
+    END CHECKBOX
+    BUTTON ResizeButton
+        Caption = "Resize"
+        Top = 60
+    END BUTTON
+END FORM
+FORM Details
+    Caption = "Details"
+    Width = 150
+    Height = 100
+END FORM
+SUB ResizeButton.Click()
+    W = Editor.Width
+    Editor.Width = W + 8
+    Editor.Left = 12
+    S = Check1.Value
+    S = Editor.TabStop
+    MainForm.Move(8, 8, 280, 170)
+    Details.Visible = TRUE
+    W = Details.ClientWidth
+    Details.Top = MainForm.Top + 20
+END SUB

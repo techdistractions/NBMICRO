@@ -1,0 +1,22 @@
+TARGET MICROWIN
+GLOBAL Values() AS SINGLE
+GLOBAL Total AS SINGLE
+STARTUP SUB Main
+SUB Main()
+    LOCAL Index AS INTEGER
+    LOCAL Rate AS SINGLE
+    Rate = CSNG("1.25")
+    REDIM Values(4)
+    FOR Index = 0 TO 4
+        Values(Index) = Rate * CSNG(Index)
+        Total = Total + Values(Index)
+    NEXT Index
+    REDIM PRESERVE Values(8)
+    Scale(Total, 2.0)
+    MsgBox "Total: " + Str$(Total)
+    MsgBox "Last: " + Str$(Values(4))
+    ERASE Values
+END SUB
+SUB Scale(BYREF X AS SINGLE, Factor AS SINGLE)
+    X = X * Factor
+END SUB

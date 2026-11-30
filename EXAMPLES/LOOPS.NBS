@@ -1,0 +1,25 @@
+TARGET MICROWIN
+DIM A AS INTEGER
+DIM B AS INTEGER
+STARTUP SUB Main
+SUB Main()
+
+
+    A = 0
+    DO WHILE A < 3
+        B = 0
+        DO WHILE B < 2
+            B = B + 1
+        LOOP
+        IF B = 2 THEN
+            A = A + 1
+        ELSE
+            MsgBox "bad"
+        END IF
+    LOOP
+    IF A = 3 THEN
+        MsgBox "YES"
+    ELSE
+        MsgBox "NO"
+    END IF
+END SUB

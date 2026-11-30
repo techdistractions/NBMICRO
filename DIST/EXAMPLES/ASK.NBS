@@ -1,0 +1,9 @@
+TARGET MICROWIN
+GLOBAL Answer AS STRING * 127
+STARTUP SUB Main
+SUB Main()
+Answer = InputBox$("Enter your name:")
+IF Len(Answer) > 0 THEN
+MsgBox Answer
+END IF
+END SUB

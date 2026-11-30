@@ -1,0 +1,21 @@
+' LONG scalar, array and stack-local arithmetic.
+TARGET MICROWIN
+GLOBAL Total AS LONG
+DIM Scores(5) AS LONG
+STARTUP SUB Main
+SUB Main()
+    LOCAL I AS INTEGER
+    LOCAL Part AS LONG
+    FOR I = 0 TO 5
+        Scores(I) = 100000& * I
+        Total = Total + Scores(I)
+    NEXT I
+    Part = Total / 3
+    IF Total = 1500000& AND Part = 500000& THEN
+        MsgBox "PASS " + Str$(Total)
+    ELSE
+        MsgBox "FAIL " + Str$(Total)
+    END IF
+    MsgBox Str$(MakeLong(22136,4660))
+    MsgBox Str$(HiWord(Part))
+END SUB

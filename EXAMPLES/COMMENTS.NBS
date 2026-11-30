@@ -1,0 +1,9 @@
+' NowBasic Micro comment example
+TARGET	MICROWIN ' native target
+STARTUP SUB Main
+
+SUB Main()
+	' A comment, not code
+	MsgBox "It's working!" ' literal apostrophe
+    MsgBox "Comments ignored"
+END SUB

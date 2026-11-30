@@ -1,0 +1,14 @@
+TARGET MICROWIN
+GLOBAL Text AS STRING
+GLOBAL Values() AS LONG
+STARTUP SUB Main
+SUB Main()
+    Text = "  abc  "
+    Text = UCase$(Trim$(Text)) + Chr$(33)
+    REDIM Values(2)
+    Values(1) = 65536
+    MsgBox Text
+    MsgBox Str$(Len(Text))
+    MsgBox Str$(Values(1))
+    ERASE Values
+END SUB

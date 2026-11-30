@@ -1,0 +1,17 @@
+TARGET MICROWIN
+GLOBAL FileName AS STRING
+GLOBAL Result AS INTEGER
+STARTUP SUB Main
+SUB Main()
+    FileName = Dir$("*.NBS")
+    IF Len(FileName) = 0 THEN
+        MsgBox "No NBS files found."
+    ELSE
+        Result = FileCopy(FileName, "COPY73.NBS")
+        IF Result THEN
+            MsgBox "Copied " + FileName
+        ELSE
+            MsgBox "Copy failed"
+        END IF
+    END IF
+END SUB

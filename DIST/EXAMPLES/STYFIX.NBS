@@ -1,0 +1,21 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "STYFIX"
+    Width = 250
+    Height = 150
+    Resizable = FALSE
+    MinButton = FALSE
+    MaxButton = FALSE
+    BackColor = RGB(224, 240, 255)
+    BUTTON TestButton
+        Caption = "&Test && Copy"
+        Left = 8
+        Top = 8
+        Width = 120
+        Height = 24
+    END BUTTON
+END FORM
+SUB TestButton.Click()
+    MsgBox "Clicked"
+END SUB

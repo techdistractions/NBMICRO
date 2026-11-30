@@ -1,0 +1,119 @@
+TARGET MICROWIN
+GLOBAL Document AS STRING * 4096
+GLOBAL PageOffset AS LONG
+GLOBAL RequestedOffset AS LONG
+GLOBAL AtEnd AS INTEGER
+GLOBAL ReadStatus AS INTEGER
+GLOBAL EndStatus AS INTEGER
+GLOBAL Query AS STRING * 80
+GLOBAL Position AS INTEGER
+STARTUP FORM HelpForm
+FORM HelpForm
+    Caption = "Micro Help"
+    Width = 320
+    Height = 175
+    TEXTBOX SearchBox
+    MaxLength = 80
+        Text = "STATEMENT MSGBOX"
+        Left = 2
+        Top = 2
+        Width = 160
+        Height = 20
+    END TEXTBOX
+    BUTTON FindButton
+        Caption = "Find"
+        Left = 164
+        Top = 2
+        Width = 48
+        Height = 20
+    END BUTTON
+    BUTTON PrevButton
+        Caption = "Prev"
+        Left = 214
+        Top = 2
+        Width = 40
+        Height = 20
+    END BUTTON
+    BUTTON NextButton
+        Caption = "Next"
+        Left = 256
+        Top = 2
+        Width = 40
+        Height = 20
+    END BUTTON
+    TEXTBOX Viewer
+        MaxLength = 4096
+        Left = 2
+        Top = 24
+        Width = 300
+        Height = 110
+        Multiline = TRUE
+        VScroll = TRUE
+        HScroll = TRUE
+        WordWrap = FALSE
+        NoHideSel = TRUE
+    END TEXTBOX
+END FORM
+SUB HelpForm.Load()
+    Viewer.Move(0, 24, HelpForm.ClientWidth, HelpForm.ClientHeight - 24)
+    RequestedOffset = 0
+    LoadPage()
+END SUB
+SUB PrevButton.Click()
+    IF PageOffset > 0& THEN
+        RequestedOffset = PageOffset - 3968&
+        LoadPage()
+    END IF
+END SUB
+SUB NextButton.Click()
+    IF AtEnd = 0 THEN
+        RequestedOffset = PageOffset + 3968&
+        LoadPage()
+    END IF
+END SUB
+SUB LoadPage()
+LOCAL Opened AS INTEGER
+ON ERROR GOTO PageFail
+OPEN "HELP.TXT" FOR INPUT AS #1
+Opened=1
+SEEK #1, RequestedOffset
+Document=INPUT$(4096,#1)
+EndStatus=EOF(1)
+Opened=0
+CLOSE #1
+Viewer.Text=Document
+PageOffset=RequestedOffset
+AtEnd=EndStatus
+HelpForm.Caption="Micro Help - byte " + Str$(PageOffset)
+GOTO PageDone
+PageFail:
+MsgBox "File error " + Str$(ERR)
+RESUME PageCleanup
+PageCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+PageDone:
+ON ERROR GOTO 0
+END SUB
+SUB HelpForm.Resize()
+    IF HelpForm.ClientHeight > 24 THEN
+        Viewer.Move(0, 24, HelpForm.ClientWidth, HelpForm.ClientHeight - 24)
+    END IF
+END SUB
+SUB FindButton.Click()
+    Query = SearchBox.Text
+    Document = Viewer.Text
+    IF Len(Query) > 0 THEN
+        Position = InStr(Document, Query)
+        IF Position > 0 THEN
+            Viewer.SelLength = 0
+            Viewer.SelStart = Position - 1
+            Viewer.SelLength = Len(Query)
+            Viewer.ScrollToCaret()
+        ELSE
+            MsgBox "Not found on this page"
+        END IF
+    END IF
+END SUB

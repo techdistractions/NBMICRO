@@ -1,0 +1,14 @@
+TARGET MICROWIN
+GLOBAL Counter AS INTEGER
+DIM y AS INTEGER
+STARTUP SUB Main
+SUB Main()
+
+    Counter = 9
+    y = (counter - 12) * -2
+    IF y = 6 THEN
+        MsgBox "YES"
+    ELSE
+        MsgBox "NO"
+    END IF
+END SUB

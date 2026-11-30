@@ -1,0 +1,31 @@
+TARGET MICROWIN
+DIM I AS INTEGER
+DIM Total AS INTEGER
+DIM StepValue AS INTEGER
+STARTUP SUB Main
+SUB Main()
+
+
+
+    StepValue=2
+    FOR I=1 TO 7 STEP StepValue
+        SELECT CASE I
+        CASE 1,3
+            Total=Total+I
+        CASE 5 TO 7
+            EXIT FOR
+        CASE ELSE
+            MsgBox "Unexpected"
+        END SELECT
+    NEXT I
+    DO
+        Total=Total+1
+    LOOP UNTIL Total>=6
+    IF Total=6 THEN
+        MsgBox "PASS"
+    ELSEIF Total<6 THEN
+        MsgBox "Too low"
+    ELSE
+        MsgBox "Too high"
+    END IF
+END SUB

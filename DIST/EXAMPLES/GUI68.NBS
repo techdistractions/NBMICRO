@@ -1,0 +1,36 @@
+TARGET MICROWIN
+GLOBAL Total AS SINGLE
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "SINGLE test"
+    Width = 240
+    Height = 100
+    BUTTON TestButton
+        Caption = "&Test"
+        Left = 8
+        Top = 8
+        Width = 80
+        Height = 24
+    END BUTTON
+END FORM
+SUB MainForm.Load()
+    LOCAL Rate AS SINGLE
+    Rate = 1.25
+    Total = Twice(Rate)
+    MsgBox Str$(Total)
+END SUB
+FUNCTION Twice(N AS SINGLE) AS SINGLE
+    Twice = N * 2.0
+END FUNCTION
+SUB TestButton.Click()
+    LOCAL Result AS SINGLE
+    Result = 0
+    RunLoop(Result)
+    MsgBox Str$(Result)
+END SUB
+SUB RunLoop(BYREF Value AS SINGLE)
+    LOCAL Index AS SINGLE
+    FOR Index = 1.5 TO 2.5 STEP 0.5
+        Value = Value + Index
+    NEXT Index
+END SUB

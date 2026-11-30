@@ -1,0 +1,75 @@
+' MicroPaint: three reusable coloured stamp slots.
+TARGET MICROWIN
+GLOBAL X1 AS INTEGER
+GLOBAL Y1 AS INTEGER
+GLOBAL X2 AS INTEGER
+GLOBAL Y2 AS INTEGER
+GLOBAL X3 AS INTEGER
+GLOBAL Y3 AS INTEGER
+GLOBAL Slot AS INTEGER
+GLOBAL Used AS INTEGER
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "MicroPaint"
+    Width = 260
+    Height = 180
+    LABEL Hint
+        Caption = "Click pad; stamps appear to the right"
+        Left = 8
+        Top = 2
+        Width = 230
+        Height = 16
+    END LABEL
+    PICTUREBOX Pad
+        Left = 8
+        Top = 22
+        Width = 100
+        Height = 96
+    END PICTUREBOX
+    BackColor = RGB(255, 255, 255)
+    MENU MainMenu
+        SUBMENU EditMenu, "&Edit"
+            MENUITEM ClearItem, "&Clear"
+        END SUBMENU
+    END MENU
+END FORM
+SUB MainForm.Paint()
+    IF Used > 0 THEN
+        MainForm.ForeColor = RGB(255, 0, 0)
+        MainForm.Circle(X1, Y1, 8, 1)
+    END IF
+    IF Used > 1 THEN
+        MainForm.ForeColor = RGB(0, 128, 0)
+        MainForm.Rectangle(X2 - 8, Y2 - 8, X2 + 8, Y2 + 8, 1)
+    END IF
+    IF Used > 2 THEN
+        MainForm.ForeColor = RGB(0, 0, 255)
+        MainForm.Circle(X3, Y3, 5, 1)
+    END IF
+END SUB
+SUB Pad.MouseDown(Button AS INTEGER, Shift AS INTEGER, X AS INTEGER, Y AS INTEGER)
+    IF Button = 1 THEN
+        IF Slot = 0 THEN
+            X1 = X + 124
+            Y1 = Y + 22
+        ELSE
+            IF Slot = 1 THEN
+                X2 = X + 124
+                Y2 = Y + 22
+            ELSE
+                X3 = X + 124
+                Y3 = Y + 22
+            END IF
+        END IF
+        Slot = (Slot + 1) MOD 3
+        IF Used < 3 THEN
+            Used = Used + 1
+        END IF
+        MainForm.Refresh()
+    END IF
+END SUB
+SUB ClearItem.Click()
+    Slot = 0
+    Used = 0
+    MainForm.Refresh()
+END SUB

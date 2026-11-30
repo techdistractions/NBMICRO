@@ -1,0 +1,19 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Micro Resize"
+    Width = 250
+    Height = 160
+    TEXTBOX Doc
+        Text = "Resize this window"
+        Multiline = TRUE
+        VScroll = TRUE
+        HScroll = TRUE
+    END TEXTBOX
+END FORM
+SUB MainForm.Load()
+    Doc.Move(0, 0, MainForm.ClientWidth, MainForm.ClientHeight)
+END SUB
+SUB MainForm.Resize()
+    Doc.Move(0, 0, MainForm.ClientWidth, MainForm.ClientHeight)
+END SUB

@@ -1,0 +1,12 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+    IF Len(Command$) = 0 THEN
+        MsgBox "Pass a Windows EXE and its arguments."
+    ELSE
+        ShellWait Command$
+        IF ShellError() <> 0 THEN
+            MsgBox Str$(ShellError())
+        END IF
+    END IF
+END SUB

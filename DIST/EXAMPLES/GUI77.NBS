@@ -1,0 +1,61 @@
+TARGET MICROWIN
+GLOBAL Ticks AS INTEGER
+GLOBAL N AS INTEGER
+GLOBAL ItemText AS STRING * 40
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Timer, list and scroll"
+    Width = 250
+    Height = 180
+    TIMER Clock
+        Interval = 1000
+        Enabled = TRUE
+    END TIMER
+    LISTBOX Choices
+        Left = 8
+        Top = 8
+        Width = 160
+        Height = 65
+        Items = "Red|Green|Blue"
+        Value = 0
+    END LISTBOX
+    SCROLLBAR Bar
+        Left = 8
+        Top = 80
+        Width = 160
+        Height = 18
+        Maximum = 100
+        Value = 25
+    END SCROLLBAR
+    BUTTON AddButton
+        Left = 8
+        Top = 106
+        Caption = "Add"
+    END BUTTON
+    BUTTON StopButton
+        Left = 90
+        Top = 106
+        Caption = "Stop timer"
+    END BUTTON
+END FORM
+SUB Clock.Tick()
+    Ticks = Ticks + 1
+    MainForm.Caption = Str$(Ticks)
+END SUB
+SUB Choices.Change()
+    N = Choices.Value
+    ItemText = Choices.Item$(N)
+    MainForm.Caption = ItemText
+END SUB
+SUB Bar.Change()
+    N = Bar.Value
+    MainForm.Caption = Str$(N)
+END SUB
+SUB AddButton.Click()
+    Choices.AddItem("Orange")
+    N = Choices.Count
+    MainForm.Caption = Str$(N)
+END SUB
+SUB StopButton.Click()
+    Clock.Enabled = FALSE
+END SUB

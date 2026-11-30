@@ -1,0 +1,19 @@
+TARGET MICROWIN
+GLOBAL Number AS INTEGER
+STARTUP SUB Main
+SUB Main()
+    GOTO Start
+    MsgBox "Skipped"
+Start:
+    SetNumber()
+    IF Number = 42 THEN
+        MsgBox "YES"
+    END IF
+    MsgBox Str$(Number)
+END SUB
+SUB SetNumber()
+    Number = Answer()
+END SUB
+FUNCTION Answer() AS INTEGER
+    Answer = 6 * 7
+END FUNCTION

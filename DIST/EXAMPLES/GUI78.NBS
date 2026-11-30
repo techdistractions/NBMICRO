@@ -1,0 +1,45 @@
+TARGET MICROWIN
+GLOBAL W AS INTEGER
+GLOBAL H AS INTEGER
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "PictureBox"
+    Width = 220
+    Height = 155
+    PICTUREBOX ImageBox
+        Left = 8
+        Top = 8
+        Width = 108
+        Height = 58
+        Picture = "PIC78.BMP"
+    END PICTUREBOX
+    BUTTON LoadButton
+        Left = 8
+        Top = 76
+        Width = 74
+        Caption = "&Load"
+    END BUTTON
+    BUTTON ClearButton
+        Left = 90
+        Top = 76
+        Width = 74
+        Caption = "&Clear"
+    END BUTTON
+    BUTTON InfoButton
+        Left = 120
+        Top = 8
+        Width = 72
+        Caption = "&Info"
+    END BUTTON
+END FORM
+SUB InfoButton.Click()
+    W = ImageBox.PictureWidth
+    H = ImageBox.PictureHeight
+    MainForm.Caption = Str$(W) + " x " + Str$(H)
+END SUB
+SUB LoadButton.Click()
+    ImageBox.LoadPicture("PIC78.BMP")
+END SUB
+SUB ClearButton.Click()
+    ImageBox.Clear()
+END SUB

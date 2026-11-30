@@ -1,0 +1,38 @@
+TARGET MICROWIN
+GLOBAL Count AS INTEGER
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Micro Forms"
+    Left = 12
+    Top = 8
+    Width = 250
+    Height = 150
+    LABEL Prompt
+        Caption = "Enter a name:"
+        Left = 8
+        Top = 8
+        Width = 180
+        Height = 18
+    END LABEL
+    TEXTBOX NameBox
+        Text = "Hello"
+        Left = 8
+        Top = 30
+        Width = 180
+        Height = 20
+    END TEXTBOX
+    BUTTON AddButton
+        Caption = "&Add"
+        Left = 8
+        Top = 60
+        Width = 80
+        Height = 24
+    END BUTTON
+END FORM
+SUB MainForm.Load()
+    Count = 0
+END SUB
+SUB AddButton.Click()
+    Count = Count + 1
+    MsgBox Str$(Count)
+END SUB

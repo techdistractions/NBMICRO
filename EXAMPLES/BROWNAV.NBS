@@ -1,0 +1,65 @@
+TARGET MICROWIN
+GLOBAL Location AS STRING * 68
+GLOBAL Selected AS STRING * 16
+STARTUP FORM Browser
+FORM Browser
+    Caption = "Micro navigation"
+    Width = 310
+    Height = 170
+    DRIVELIST Drives
+        Drive = "C:"
+        Left = 6
+        Top = 6
+        Width = 42
+        Height = 86
+    END DRIVELIST
+    DIRLIST Folders
+        Path = "C:\"
+        Left = 52
+        Top = 6
+        Width = 112
+        Height = 86
+    END DIRLIST
+    FILELIST Files
+        Path = "C:\"
+        Pattern = "*.*"
+        Left = 168
+        Top = 6
+        Width = 120
+        Height = 86
+    END FILELIST
+    BUTTON EnterFolder
+        Caption = "&Enter folder"
+        Left = 6
+        Top = 98
+        Width = 110
+    END BUTTON
+    LABEL Status
+        Left = 6
+        Top = 128
+        Width = 282
+    END LABEL
+END FORM
+SUB Browser.Load()
+    Location = Folders.Path
+    Files.Path = Location
+    Status.Caption = Location
+END SUB
+SUB Drives.Change()
+    Location = Drives.SelectedPath
+    Folders.Path = Location
+    Location = Folders.Path
+    Files.Path = Location
+    Status.Caption = Location
+END SUB
+SUB EnterFolder.Click()
+    Location = Folders.SelectedPath
+    Folders.Path = Location
+    Location = Folders.Path
+    Files.Path = Location
+    Status.Caption = Location
+END SUB
+SUB Files.Change()
+    Selected = Files.Text
+    Status.Caption = Selected
+END SUB

@@ -1,0 +1,16 @@
+TARGET MICROWIN
+GLOBAL LineText AS STRING * 32
+STARTUP SUB Main
+SUB Main()
+    OPEN "NBTEST.TXT" FOR OUTPUT AS #1
+    PRINT #1, "First"
+    PRINT #1, "Second"
+    CLOSE #1
+    OPEN "NBTEST.TXT" FOR INPUT AS #1
+    LINE INPUT #1, LineText
+    MsgBox LineText
+    LINE INPUT #1, LineText
+    MsgBox LineText
+    MsgBox Str$(EOF(1))
+    CLOSE #1
+END SUB

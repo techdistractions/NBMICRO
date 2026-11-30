@@ -1,0 +1,9 @@
+TARGET MICROWIN
+STARTUP SUB Main
+SUB Main()
+    IF FileExists("README.TXT") = 1 THEN
+        MsgBox "README.TXT exists"
+    ELSE
+        MsgBox "README.TXT not found"
+    END IF
+END SUB

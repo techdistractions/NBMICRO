@@ -1,0 +1,14 @@
+/BUILD/
+/OUTPUT*.ZIP
+/OUTPUT*.zip
+/NBMICRO_HANDOVER_*.ZIP
+__pycache__/
+*.pyc
+*.log
+*.LOG
+*.avi
+*.AVI
+*.img
+*.IMG
+/MAKE.LOCAL.override
+/MAKE.LOCAL

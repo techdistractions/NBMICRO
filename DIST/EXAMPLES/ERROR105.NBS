@@ -1,0 +1,13 @@
+TARGET MICROWIN
+GLOBAL Result AS INTEGER
+STARTUP SUB Main
+SUB Main()
+ON ERROR RESUME NEXT
+ERROR 42
+Result = ERR
+MsgBox "Handled error " + Str$(Result)
+ERROR 7
+Result = Err.Number
+MsgBox "Handled error " + Str$(Result)
+ON ERROR GOTO 0
+END SUB

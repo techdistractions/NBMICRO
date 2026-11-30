@@ -1,0 +1,24 @@
+TARGET MICROWIN
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Micro Menus"
+    MENU MainMenu
+        SUBMENU FileMenu, "&File"
+            MENUITEM FirstItem, "&First"
+            SEPARATOR
+            MENUITEM SecondItem, "&Second"
+        END SUBMENU
+        SUBMENU HelpMenu, "&Help"
+            MENUITEM AboutItem, "&About"
+        END SUBMENU
+    END MENU
+END FORM
+SUB FirstItem.Click()
+    MsgBox "First"
+END SUB
+SUB SecondItem.Click()
+    MsgBox "Second"
+END SUB
+SUB AboutItem.Click()
+    MsgBox "About Micro Menus"
+END SUB

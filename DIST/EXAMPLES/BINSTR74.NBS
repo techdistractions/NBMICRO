@@ -1,0 +1,28 @@
+TARGET MICROWIN
+DIM TextIn AS STRING * 80
+DIM TextOut AS STRING
+STARTUP SUB Main
+SUB Main()
+LOCAL Opened AS INTEGER
+ON ERROR GOTO BinFail
+TextOut = "NowBasic " + "Micro"
+OPEN "STR74.BIN" FOR BINARY AS #1
+Opened = 1
+PUT #1, TextOut
+SEEK #1, 0
+GET #1, TextIn
+MsgBox TextIn
+Opened = 0
+CLOSE #1
+GOTO BinDone
+BinFail:
+MsgBox "File error " + Str$(ERR)
+RESUME BinCleanup
+BinCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+BinDone:
+ON ERROR GOTO 0
+END SUB

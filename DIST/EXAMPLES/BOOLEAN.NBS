@@ -1,0 +1,11 @@
+TARGET MICROWIN
+DIM Result AS INTEGER
+STARTUP SUB Main
+SUB Main()
+
+    Result = ((2 + 3 * 4 = 14) AND NOT FALSE) XOR FALSE
+    MsgBox Str$(Result)
+    IF Result AND (3 <> 4) THEN
+        MsgBox "PASS"
+    END IF
+END SUB

@@ -1,0 +1,177 @@
+TARGET MICROWIN
+GLOBAL Doc AS STRING * 28672
+GLOBAL Path AS STRING * 80
+GLOBAL Q AS STRING * 40
+GLOBAL P AS INTEGER
+STARTUP FORM Pad
+FORM Pad
+Caption="MiniPad"
+Width = 320
+Height = 175
+TEXTBOX NameBox
+    MaxLength = 80
+Text = "NOTES.TXT"
+Left = 2
+Top = 2
+Width = 150
+Height = 20
+END TEXTBOX
+BUTTON OpenBtn
+Caption = "Open"
+Left = 154
+Top = 2
+Width = 55
+Height = 20
+END BUTTON
+BUTTON SaveBtn
+Caption = "Save New"
+Left = 211
+Top = 2
+Width = 78
+Height = 20
+END BUTTON
+TEXTBOX QueryBox
+    MaxLength = 40
+Left = 2
+Top = 24
+Width = 205
+Height = 20
+END TEXTBOX
+BUTTON FindBtn
+Caption = "Find"
+Left = 211
+Top = 24
+Width = 55
+Height = 20
+END BUTTON
+TEXTBOX Editor
+    MaxLength = 28672
+Left = 0
+Top = 46
+Width = 300
+Height = 100
+Multiline = TRUE
+VScroll = TRUE
+HScroll = TRUE
+WordWrap = FALSE
+NoHideSel = TRUE
+END TEXTBOX
+BUTTON NextBtn
+Caption = "Next"
+Left = 268
+Top = 24
+Width = 48
+Height = 20
+END BUTTON
+END FORM
+SUB Pad.Load()
+Editor.Move(0,46,Pad.ClientWidth,Pad.ClientHeight-46)
+Editor.SetFocus()
+END SUB
+SUB Pad.Resize()
+IF Pad.ClientHeight > 46 THEN
+Editor.Move(0,46,Pad.ClientWidth,Pad.ClientHeight-46)
+END IF
+END SUB
+SUB OpenBtn.Click()
+LOCAL Opened AS INTEGER
+LOCAL AtEnd AS INTEGER
+ON ERROR GOTO OpenFail
+Path = NameBox.Text
+OPEN Path FOR INPUT AS #1
+Opened = 1
+Doc = INPUT$(28672, #1)
+AtEnd = EOF(1)
+Opened = 0
+CLOSE #1
+IF AtEnd = 1 THEN
+Editor.Text = Doc
+Editor.SetFocus()
+ELSE
+MsgBox "Document too large"
+END IF
+GOTO OpenDone
+OpenFail:
+MsgBox "File error " + Str$(ERR)
+RESUME OpenCleanup
+OpenCleanup:
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+OpenDone:
+ON ERROR GOTO 0
+END SUB
+SUB SaveBtn.Click()
+LOCAL Opened AS INTEGER
+LOCAL Phase AS INTEGER
+Path = NameBox.Text
+Doc = Editor.Text
+IF Len(Doc) >= 28672 THEN
+MsgBox "Document too large"
+GOTO SaveDone
+END IF
+ON ERROR GOTO SaveFail
+Phase = 1
+OPEN Path FOR INPUT AS #1
+Phase = 0
+CLOSE #1
+MsgBox "File exists"
+GOTO SaveDone
+SaveCreate:
+Phase = 0
+OPEN Path FOR OUTPUT AS #1
+Opened = 1
+PRINT #1, Doc;
+Opened = 0
+CLOSE #1
+MsgBox "Saved"
+GOTO SaveDone
+SaveFail:
+IF Phase = 1 AND ERR = 53 THEN
+RESUME SaveCreate
+END IF
+MsgBox "File error " + Str$(ERR)
+RESUME SaveCleanup
+SaveCleanup:
+Phase = 0
+IF Opened = 1 THEN
+Opened = 0
+CLOSE #1
+END IF
+SaveDone:
+ON ERROR GOTO 0
+END SUB
+SUB FindBtn.Click()
+Q = QueryBox.Text
+IF Len(Q) = 0 THEN
+Q = InputBox$("Find text:")
+QueryBox.Text = Q
+END IF
+Doc = Editor.Text
+IF Len(Q) > 0 THEN
+P = InStr(Doc,Q)
+IF P > 0 THEN
+Editor.SelLength = 0
+Editor.SelStart = P-1
+Editor.SelLength = Len(Q)
+Editor.ScrollToCaret()
+END IF
+END IF
+END SUB
+SUB NextBtn.Click()
+Q = QueryBox.Text
+Doc = Editor.Text
+IF Len(Q) > 0 THEN
+P = InStr(Editor.SelStart+2,Doc,Q)
+IF P = 0 THEN
+P = InStr(Doc,Q)
+END IF
+IF P > 0 THEN
+Editor.SelLength = 0
+Editor.SelStart = P-1
+Editor.SelLength = Len(Q)
+Editor.ScrollToCaret()
+END IF
+END IF
+END SUB

@@ -1,0 +1,36 @@
+TARGET MICROWIN
+GLOBAL Count AS LONG
+STARTUP FORM MainForm
+FORM MainForm
+    Caption = "Typed form test"
+    Width = 240
+    Height = 100
+    BUTTON TestButton
+        Caption = "&Test"
+        Left = 8
+        Top = 8
+        Width = 80
+        Height = 24
+    END BUTTON
+END FORM
+SUB MainForm.Load()
+    LOCAL Seed AS LONG
+    Seed = 65534&
+    Count = Twice(Seed)
+    MsgBox Str$(Count)
+END SUB
+FUNCTION Twice(N AS LONG) AS LONG
+    Twice = N * 2
+END FUNCTION
+SUB TestButton.Click()
+    LOCAL Result AS LONG
+    Result = 0
+    RunLoop(Result)
+    MsgBox Str$(Result)
+END SUB
+SUB RunLoop(BYREF Value AS LONG)
+    LOCAL Index AS LONG
+    FOR Index = 65535& TO 65537
+        Value = Value + Index
+    NEXT Index
+END SUB
