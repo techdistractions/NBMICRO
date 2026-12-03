@@ -1,6 +1,6 @@
 # NowBasic Micro
 
-**Initial public WIP release — 0.0.124 (b124)**
+**Public WIP release — 0.0.124 (b124), Windows 3 hotfix 1**
 
 ## About the project
 
@@ -23,9 +23,16 @@ The project is an exploration of what can be achieved by combining human creativ
 | Windows version | Executable | Size |
 |---|---|---:|
 | Windows 1.01 / 2.03 | `NBMICRO.EXE` | 54,240 bytes |
-| Windows 3.0 real mode | `NBMICRO3.EXE` | 53,984 bytes |
+| Windows 3.0 real mode | `NBMICRO3.EXE` | 54,064 bytes |
 
-Download [Windows 1/2](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-WIN12.ZIP), [Windows 3](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-WIN3.ZIP) or [both versions](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-COMPLETE.ZIP) from the [0.0.124 release](https://github.com/techdistractions/NBMICRO/releases/tag/0.0.124). Extract it into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0 real mode) and launch the appropriate executable from the directory containing `HELP.TXT`. Bring your own DOS and Windows installation.
+- **Windows 3:** [Download corrected NBMICRO3.EXE](https://github.com/techdistractions/NBMICRO/raw/main/DIST/NBMICRO3.EXE). Replace the executable in the original [Windows 3 ZIP](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-WIN3.ZIP) or [complete ZIP](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-COMPLETE.ZIP). Those release ZIPs still contain the original, affected executable.
+- **Windows 1/2:** [Download the unchanged Windows 1/2 ZIP](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-WIN12.ZIP).
+
+The [DIST directory](DIST) contains the current binaries, help and examples. Extract the files into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0 real mode) and launch the appropriate executable from the directory containing `HELP.TXT`. Bring your own DOS and Windows installation.
+
+### Windows 3 hotfix 1 — 2026-12-03
+
+Fixes the reported failure to open NBS files (including command-line startup) and to insert/synchronise the first form. The native multiline EDIT receives an independent growable heap rather than using the constrained application local heap. The corrected binary was confirmed working by the project maintainer in a Windows 3 VM. No full regression or additional Windows 1/2 qualification has been performed. Windows 1/2 binaries and compiler workspace are unchanged. See [hotfix notes](DOCS/WIN3_EDIT_HEAP_TEST.TXT).
 
 ## What can you do with it?
 
@@ -57,11 +64,11 @@ Save as `HELLO.NBS`, select the desired target in the Build menu, then choose **
 
 ## Work in progress
 
-This is the initial public WIP release, not a production-ready tool. Physical hardware testing has been carried out, but not every language feature, operating-system configuration or designer workflow has been exhaustively tested. Keep backups of your source files. The designer uses explicit Code/Form synchronisation, and the compact compiler has finite workspaces. Refer to the user guide and Micro language reference for current limitations.
+This is a public WIP release, not a production-ready tool. Physical hardware testing has been carried out, but not every language feature, operating-system configuration or designer workflow has been exhaustively tested. Keep backups of your source files. The designer uses explicit Code/Form synchronisation, and the compact compiler has finite workspaces. Refer to the user guide and Micro language reference for current limitations.
 
 ## Source code
 
-The IDE and compiler are written in 8086 assembly. The application source is published for inspection and study. The host-side build toolchain and internal QA infrastructure are maintained separately and are not included in this repository, so the published tree alone is not sufficient to rebuild NBMicro itself. The supplied executable can compile BASIC applications directly on the original hardware without any external build tools.
+The IDE and compiler are written in 8086 assembly. The application source is published for inspection and study. The host-side build toolchain and internal QA infrastructure are maintained separately and are not included in this repository, so the published tree alone is not sufficient to rebuild NBMicro itself. The supplied executable can compile BASIC applications directly on the original hardware without any external build tools. The Win3-only hotfix source is retained as [SRC/WIN3EDIT.PAT](SRC/WIN3EDIT.PAT); apply it only to the Windows 3 host build. The shared Win1/2 source is intentionally unchanged.
 
 ## Feedback
 

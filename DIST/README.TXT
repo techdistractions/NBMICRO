@@ -1,5 +1,5 @@
 NOWBASIC MICRO 0.0.124 / b124
-Initial public WIP release - 0.0.124
+Public WIP release - 0.0.124 / Windows 3 hotfix 1
 ========================================================================
 
 ABOUT NOWBASIC MICRO
@@ -21,7 +21,7 @@ There is no separate BASIC runtime, assembler or linker required to
 build or run your applications. NowBasic Micro has been tested on
 physical hardware as well as in emulated environments.
 
-This is the first public work-in-progress release. Expect limitations
+This is a public work-in-progress release. Expect limitations
 and occasional bugs, and keep backup copies of your source files.
 
 PROJECT AUTHORSHIP AND DEVELOPMENT
@@ -52,6 +52,17 @@ Start Windows (WIN /R for Windows 3.0 real mode) and launch the matching
 EXE from the directory containing HELP.TXT. No installation program is
 needed. You need your own DOS and Windows installation and sufficient
 free memory and disk space for the IDE and your program.
+
+WINDOWS 3 HOTFIX 1 (2026-12-03)
+-------------------------------
+The corrected NBMICRO3.EXE is 54064 bytes and gives the native
+multiline EDIT its own expandable heap. This fixes reported NBS
+loading (including command-line startup) and first-form sync failures.
+The maintainer confirmed the corrected executable works in a Win3 VM.
+Full regression remains outstanding. NBMICRO.EXE is unchanged.
+Original release ZIPs may still contain the affected b124 Win3 EXE.
+Use the corrected binary from the repository DIST directory.
+The executable retains its original b124 version string.
 
 YOUR FIRST PROGRAM
 ------------------
