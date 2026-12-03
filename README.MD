@@ -1,6 +1,6 @@
 # NowBasic Micro
 
-**Public WIP release — 0.0.125**
+**Public WIP release — 0.0.125 (b125)**
 
 ## About the project
 
@@ -32,9 +32,8 @@ Extract into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0
 ### Changes in 0.0.125
 
 - Windows 3: correct native multiline EDIT heap allocation, fixing NBS loading (including command-line startup) and first-form insertion/synchronisation.
-- Windows 3 executable increases by 80 bytes; compiler workspace and Windows 1/2 executable are unchanged.
+- Windows 3 executable increases by 80 bytes; compiler workspace and Windows 1/2 functionality is unchanged.
 - The project maintainer confirmed the corrected executable works in a Windows 3 VM. Full regression remains outstanding.
-- Distribution version 0.0.125 retains the tested executables' internal b124 version strings.
 
 ## What can you do with it?
 

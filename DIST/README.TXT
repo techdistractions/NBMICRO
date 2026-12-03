@@ -1,4 +1,4 @@
-NOWBASIC MICRO 0.0.125
+NOWBASIC MICRO 0.0.125 / b125
 Public WIP release - 0.0.125
 ========================================================================
 
@@ -59,8 +59,7 @@ Windows 3: allocate a separate expandable local heap for native
 multiline EDIT. Fixes reported NBS loading (including command-line
 startup) and first-form insertion/synchronisation. The project
 maintainer confirmed the corrected EXE works in a Win3 VM.
-Full regression remains outstanding. NBMICRO.EXE is unchanged.
-Distribution version is 0.0.125; internal EXE version strings remain b124.
+Full regression remains outstanding. Windows 1/2 behaviour is unchanged.
 
 YOUR FIRST PROGRAM
 ------------------

@@ -1,4 +1,4 @@
-; NowBasic Micro 0.0.122 - native 8086 host, no workers.
+; NowBasic Micro 0.0.125 (b125) - native 8086 host, no workers.
 ; Shared Intel/MASM instruction source. @CALL / @PUSH / @PTR expanded by BUILD.PY.
 ; DGROUP constants are generated from the native data layout. No custom controls.
 start:
