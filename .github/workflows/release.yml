@@ -1,0 +1,42 @@
+name: Publish release
+on:
+  push:
+    branches: [main]
+    paths: ['RELEASE.VERSION']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nbmicro-release
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package complete distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object DIST/NBMICRO3.EXE)" = 23f7a936b7f08894773359360f59ecfc5d1d5b42
+          test "$(git hash-object DIST/NBMICRO.EXE)" = 705a9ae2f3ff16c41b6360aec9aab1684393dbb1
+          mkdir -p packages
+          cd DIST
+          zip -q -r ../packages/NBMICRO-COMPLETE.ZIP NBMICRO.EXE NBMICRO3.EXE HELP.TXT README.TXT EXAMPLES
+          zip -q -r ../packages/NBMICRO-WIN12.ZIP NBMICRO.EXE HELP.TXT README.TXT EXAMPLES
+          zip -q -r ../packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE HELP.TXT README.TXT EXAMPLES
+          cd ..
+          for f in packages/*.ZIP; do unzip -tq "$f"; done
+          test "$(unzip -p packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 23f7a936b7f08894773359360f59ecfc5d1d5b42
+          test "$(unzip -p packages/NBMICRO-COMPLETE.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 23f7a936b7f08894773359360f59ecfc5d1d5b42
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(cat RELEASE.VERSION)"
+          test "$version" = 0.0.125
+          gh release create "$version" packages/*.ZIP --target "$GITHUB_SHA" --title "NowBasic Micro $version" --notes "Windows 3 native EDIT heap allocation corrected. Fixes reported NBS loading and first-form synchronisation, confirmed in a Windows 3 VM. Windows 1/2 unchanged. Complete distributions; no extra files required. WIP; full regression outstanding. Internal executable version strings remain b124." --latest

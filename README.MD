@@ -1,6 +1,6 @@
 # NowBasic Micro
 
-**Public WIP release — 0.0.124 (b124), Windows 3 hotfix 1**
+**Public WIP release — 0.0.125**
 
 ## About the project
 
@@ -25,14 +25,16 @@ The project is an exploration of what can be achieved by combining human creativ
 | Windows 1.01 / 2.03 | `NBMICRO.EXE` | 54,240 bytes |
 | Windows 3.0 real mode | `NBMICRO3.EXE` | 54,064 bytes |
 
-- **Windows 3:** [Download corrected NBMICRO3.EXE](https://github.com/techdistractions/NBMICRO/raw/main/DIST/NBMICRO3.EXE). Replace the executable in the original [Windows 3 ZIP](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-WIN3.ZIP) or [complete ZIP](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-COMPLETE.ZIP). Those release ZIPs still contain the original, affected executable.
-- **Windows 1/2:** [Download the unchanged Windows 1/2 ZIP](https://github.com/techdistractions/NBMICRO/releases/download/0.0.124/NBMICRO-WIN12.ZIP).
+Download complete packages from the [releases page](https://github.com/techdistractions/NBMICRO/releases). The current [repository archive](https://github.com/techdistractions/NBMICRO/archive/refs/heads/main.zip) also contains the complete ready-to-run DIST directory.
 
-The [DIST directory](DIST) contains the current binaries, help and examples. Extract the files into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0 real mode) and launch the appropriate executable from the directory containing `HELP.TXT`. Bring your own DOS and Windows installation.
+Extract into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0 real mode), and launch the appropriate executable from the directory containing HELP.TXT. Bring your own DOS and Windows installation.
 
-### Windows 3 hotfix 1 — 2026-12-03
+### Changes in 0.0.125
 
-Fixes the reported failure to open NBS files (including command-line startup) and to insert/synchronise the first form. The native multiline EDIT receives an independent growable heap rather than using the constrained application local heap. The corrected binary was confirmed working by the project maintainer in a Windows 3 VM. No full regression or additional Windows 1/2 qualification has been performed. Windows 1/2 binaries and compiler workspace are unchanged. See [hotfix notes](DOCS/WIN3_EDIT_HEAP_TEST.TXT).
+- Windows 3: correct native multiline EDIT heap allocation, fixing NBS loading (including command-line startup) and first-form insertion/synchronisation.
+- Windows 3 executable increases by 80 bytes; compiler workspace and Windows 1/2 executable are unchanged.
+- The project maintainer confirmed the corrected executable works in a Windows 3 VM. Full regression remains outstanding.
+- Distribution version 0.0.125 retains the tested executables' internal b124 version strings.
 
 ## What can you do with it?
 
@@ -68,7 +70,7 @@ This is a public WIP release, not a production-ready tool. Physical hardware tes
 
 ## Source code
 
-The IDE and compiler are written in 8086 assembly. The application source is published for inspection and study. The host-side build toolchain and internal QA infrastructure are maintained separately and are not included in this repository, so the published tree alone is not sufficient to rebuild NBMicro itself. The supplied executable can compile BASIC applications directly on the original hardware without any external build tools. The Win3-only hotfix source is retained as [SRC/WIN3EDIT.PAT](SRC/WIN3EDIT.PAT); apply it only to the Windows 3 host build. The shared Win1/2 source is intentionally unchanged.
+The IDE and compiler are written in 8086 assembly. The application source is published for inspection and study. The host-side build toolchain and internal QA infrastructure are maintained separately and are not included in this repository, so the published tree alone is not sufficient to rebuild NBMicro itself. The supplied executable can compile BASIC applications directly on the original hardware without any external build tools. The Windows 1/2 host entry is [SRC/MICRO.ASM](SRC/MICRO.ASM); the Windows 3 host entry is [SRC/MICRO3.ASM](SRC/MICRO3.ASM). Both use the common assembly modules in SRC. The Windows 3 entry includes its native EDIT heap allocation directly. No source patch is required.
 
 ## Feedback
 
