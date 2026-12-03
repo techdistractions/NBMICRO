@@ -1,0 +1,16 @@
+WIN3 EDIT HEAP TEST - b124 candidate, not a release
+Baseline: 4f2d602de5b225fda0b48c4512c0343d7125809c
+Reported: NBS open (including command line) fails, and Add First Form cannot sync.
+Evidence: NE data minimum 59766 bytes, stack 4096, local heap 512.
+Native multiline EDIT created with application HINST allocates from this constrained local heap.
+Candidate: separate 256-byte growable heap, GlobalAlloc(0x42,256), supplied as EDIT hInstance.
+Real-mode handle >= 0x2000 is rejected; protected mode determined via KERNEL.132.
+Allocation failure falls back to original HINST. Successful CreateWindow transfers heap lifetime to USER.
+Source change is Win3-only pending integration into the shared build.
+The public repo omits the host build tooling: binary is a targeted patch to the existing Win3 NE, not a source rebuild.
+Code stub 53 bytes, padded 64; relocation table grows 8 bytes, data/resources shifted 80 bytes.
+Original 53984 bytes; candidate 54064 bytes. Existing data and resource payload byte-for-byte unchanged.
+Static verification: NE segment sizes/offsets, resource offsets, relocation chains, patched branch, file length.
+No Windows VM execution or QA performed.
+Test: File Open HELLO.NBS, command-line HELLO.NBS, Add First Form and Form -> Code, save/reopen FORMS.NBS.
+Also test 2-4 KiB examples, typing, undo, save, build and exit if first three pass.
