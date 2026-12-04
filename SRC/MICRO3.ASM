@@ -1,4 +1,4 @@
-; NowBasic Micro 0.0.125 (b125) - Windows 3 host entry, native 8086, no workers.
+; NowBasic Micro 0.0.126 (b126) - Windows 3 host entry, native 8086, no workers.
 ; Shared Intel/MASM instruction source. @CALL / @PUSH / @PTR expanded by BUILD.PY.
 ; DGROUP constants are generated from the native data layout. No custom controls.
 start:

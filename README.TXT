@@ -1,5 +1,5 @@
-NOWBASIC MICRO 0.0.125 / b125
-Public WIP release - 0.0.125
+NOWBASIC MICRO 0.0.126 / b126
+Public WIP release - 0.0.126
 ========================================================================
 
 ABOUT NOWBASIC MICRO
@@ -53,13 +53,14 @@ EXE from the directory containing HELP.TXT. No installation program is
 needed. You need your own DOS and Windows installation and sufficient
 free memory and disk space for the IDE and your program.
 
-CHANGES IN 0.0.125
+CHANGES IN 0.0.126
 ------------------
-Windows 3: allocate a separate expandable local heap for native
-multiline EDIT. Fixes reported NBS loading (including command-line
-startup) and first-form insertion/synchronisation. The project
-maintainer confirmed the corrected EXE works in a Win3 VM.
-Full regression remains outstanding. Windows 1/2 behaviour is unchanged.
+Windows 1/2 now uses a separate expandable local heap for native
+multiline EDIT, addressing reported NBS loading and form sync failures.
+Only existing early Windows KERNEL imports are used.
+Windows 3 retains the b125 editor heap fix, confirmed in a Win3 VM.
+Windows 1/2 fix passes static checks; native live testing outstanding.
+Both executables identify as b126.
 
 YOUR FIRST PROGRAM
 ------------------

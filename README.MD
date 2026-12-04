@@ -1,6 +1,6 @@
 # NowBasic Micro
 
-**Public WIP release — 0.0.125 (b125)**
+**Public WIP release — 0.0.126 (b126)**
 
 ## About the project
 
@@ -22,18 +22,19 @@ The project is an exploration of what can be achieved by combining human creativ
 
 | Windows version | Executable | Size |
 |---|---|---:|
-| Windows 1.01 / 2.03 | `NBMICRO.EXE` | 54,240 bytes |
+| Windows 1.01 / 2.03 | `NBMICRO.EXE` | 54,288 bytes |
 | Windows 3.0 real mode | `NBMICRO3.EXE` | 54,064 bytes |
 
 Download complete packages from the [releases page](https://github.com/techdistractions/NBMICRO/releases). The current [repository archive](https://github.com/techdistractions/NBMICRO/archive/refs/heads/main.zip) also contains the complete ready-to-run DIST directory.
 
 Extract into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0 real mode), and launch the appropriate executable from the directory containing HELP.TXT. Bring your own DOS and Windows installation.
 
-### Changes in 0.0.125
+### Changes in 0.0.126
 
-- Windows 3: correct native multiline EDIT heap allocation, fixing NBS loading (including command-line startup) and first-form insertion/synchronisation.
-- Windows 3 executable increases by 80 bytes; compiler workspace and Windows 1/2 functionality is unchanged.
-- The project maintainer confirmed the corrected executable works in a Windows 3 VM. Full regression remains outstanding.
+- Extend the independent native multiline EDIT heap to Windows 1/2, addressing the reported NBS loading and form synchronisation failures. Uses only existing early Windows KERNEL imports.
+- Windows 1/2 executable: 54,288 bytes (+48); Windows 3 remains 54,064 bytes. Compiler workspace unchanged.
+- The Windows 3 functional fix was confirmed in a Windows 3 VM in b125. The Windows 1/2 change has passed static executable checks; live qualification remains outstanding.
+- Both executables identify as b126.
 
 ## What can you do with it?
 
@@ -69,7 +70,7 @@ This is a public WIP release, not a production-ready tool. Physical hardware tes
 
 ## Source code
 
-The IDE and compiler are written in 8086 assembly. The application source is published for inspection and study. The host-side build toolchain and internal QA infrastructure are maintained separately and are not included in this repository, so the published tree alone is not sufficient to rebuild NBMicro itself. The supplied executable can compile BASIC applications directly on the original hardware without any external build tools. The Windows 1/2 host entry is [SRC/MICRO.ASM](SRC/MICRO.ASM); the Windows 3 host entry is [SRC/MICRO3.ASM](SRC/MICRO3.ASM). Both use the common assembly modules in SRC. The Windows 3 entry includes its native EDIT heap allocation directly. No source patch is required.
+The IDE and compiler are written in 8086 assembly. The application source is published for inspection and study. The host-side build toolchain and internal QA infrastructure are maintained separately and are not included in this repository, so the published tree alone is not sufficient to rebuild NBMicro itself. The supplied executable can compile BASIC applications directly on the original hardware without any external build tools. The Windows 1/2 host entry is [SRC/MICRO.ASM](SRC/MICRO.ASM); the Windows 3 host entry is [SRC/MICRO3.ASM](SRC/MICRO3.ASM). Both use the common assembly modules in SRC. Both host entries include their native EDIT heap allocation directly. No source patch is required.
 
 ## Feedback
 

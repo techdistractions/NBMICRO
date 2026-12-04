@@ -20,8 +20,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object DIST/NBMICRO3.EXE)" = da0b8becdf2282ad7b28e93f6e9612c760227b36
-          test "$(git hash-object DIST/NBMICRO.EXE)" = 70c015eb802c2bc4a51769b794471124e84af7bd
+          test "$(git hash-object DIST/NBMICRO3.EXE)" = 25d6f0e2b35f49b64bee3ed3005d235ecbb78849
+          test "$(git hash-object DIST/NBMICRO.EXE)" = 539a8ef816480c9ac44b4993ac414fa724c95444
           mkdir -p packages
           cd DIST
           zip -q -r ../packages/NBMICRO-COMPLETE.ZIP NBMICRO.EXE NBMICRO3.EXE HELP.TXT README.TXT EXAMPLES
@@ -29,8 +29,8 @@ jobs:
           zip -q -r ../packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE HELP.TXT README.TXT EXAMPLES
           cd ..
           for f in packages/*.ZIP; do unzip -tq "$f"; done
-          test "$(unzip -p packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE | git hash-object --stdin)" = da0b8becdf2282ad7b28e93f6e9612c760227b36
-          test "$(unzip -p packages/NBMICRO-COMPLETE.ZIP NBMICRO3.EXE | git hash-object --stdin)" = da0b8becdf2282ad7b28e93f6e9612c760227b36
+          test "$(unzip -p packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 25d6f0e2b35f49b64bee3ed3005d235ecbb78849
+          test "$(unzip -p packages/NBMICRO-COMPLETE.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 25d6f0e2b35f49b64bee3ed3005d235ecbb78849
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,8 +38,8 @@ jobs:
         run: |
           set -euo pipefail
           version="$(cat RELEASE.VERSION)"
-          test "$version" = 0.0.125
-          notes="Windows 3 native EDIT heap allocation corrected. Fixes reported NBS loading and first-form synchronisation, confirmed in a Windows 3 VM. Windows 1/2 functionality unchanged. Complete distributions, no extra files required. Both executables identify as b125. WIP; full regression outstanding."
+          test "$version" = 0.0.126
+          notes="Extends the separate native EDIT heap to Windows 1/2, addressing reported NBS loading and form synchronisation failures. No new early Windows imports. Win3 retains its previously VM-tested fix. Win1/2 static checks passed; live testing outstanding. Both EXEs identify as b126. Complete distributions, no patches required."
           if gh release view "$version" >/dev/null 2>&1; then
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$version" -f sha="$GITHUB_SHA" -F force=true
             gh release upload "$version" packages/*.ZIP --clobber

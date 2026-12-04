@@ -1,4 +1,4 @@
-; NowBasic Micro 0.0.125 (b125) - native 8086 host, no workers.
+; NowBasic Micro 0.0.126 (b126) - native 8086 host, no workers.
 ; Shared Intel/MASM instruction source. @CALL / @PUSH / @PTR expanded by BUILD.PY.
 ; DGROUP constants are generated from the native data layout. No custom controls.
 start:
@@ -149,7 +149,8 @@ main_created:
     @PUSH 1
     push word ptr [HWNDMAIN]
     @PUSH 100
-    push word ptr [HINST]
+    call edit_heap_instance
+    push ax
     xor ax,ax
     push ax
     push ax
@@ -1103,6 +1104,31 @@ confirm_flags:
     push ss
     pop ds
     ret
+; Native multiline EDIT receives its own growable local heap.
+; Win1/2 real-mode path: use existing KERNEL GlobalAlloc/GlobalFree.
+; Reject handles outside the real-mode handle range. USER owns the
+; heap after successful CreateWindow; fall back to HINST if unavailable.
+edit_heap_instance:
+    @PUSH 66
+    xor ax,ax
+    push ax
+    @PUSH 256
+    @CALL KERNEL 15
+    push ss
+    pop ds
+    or ax,ax
+    jz edit_heap_fallback
+    cmp ax,8192
+    jb edit_heap_done
+    push ax
+    @CALL KERNEL 17
+    push ss
+    pop ds
+edit_heap_fallback:
+    mov ax,word ptr [HINST]
+edit_heap_done:
+    ret
+
 set_editor:
     mov byte ptr [SYNCNEED],1
     push word ptr [HWNDEDIT]
