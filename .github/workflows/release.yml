@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           version="$(cat RELEASE.VERSION)"
           test "$version" = 0.0.126
-          notes="Extends the separate native EDIT heap to Windows 1/2, addressing reported NBS loading and form synchronisation failures. No new early Windows imports. Win3 retains its previously VM-tested fix. Win1/2 static checks passed; live testing outstanding. Both EXEs identify as b126. Complete distributions, no patches required."
+          notes="Extends the separate native EDIT heap to Windows 1/2, addressing reported NBS loading and form synchronisation failures. No new early Windows imports. Win3 retains its previously VM-tested fix. Win2 fix confirmed by the project maintainer; Win1 live testing pending. Both EXEs identify as b126. Complete distributions, no patches required."
           if gh release view "$version" >/dev/null 2>&1; then
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$version" -f sha="$GITHUB_SHA" -F force=true
             gh release upload "$version" packages/*.ZIP --clobber

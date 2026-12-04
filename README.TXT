@@ -59,7 +59,7 @@ Windows 1/2 now uses a separate expandable local heap for native
 multiline EDIT, addressing reported NBS loading and form sync failures.
 Only existing early Windows KERNEL imports are used.
 Windows 3 retains the b125 editor heap fix, confirmed in a Win3 VM.
-Windows 1/2 fix passes static checks; native live testing outstanding.
+Windows 2 fix confirmed by the maintainer; Windows 1 live testing pending.
 Both executables identify as b126.
 
 YOUR FIRST PROGRAM

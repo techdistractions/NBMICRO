@@ -33,7 +33,7 @@ Extract into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0
 
 - Extend the independent native multiline EDIT heap to Windows 1/2, addressing the reported NBS loading and form synchronisation failures. Uses only existing early Windows KERNEL imports.
 - Windows 1/2 executable: 54,288 bytes (+48); Windows 3 remains 54,064 bytes. Compiler workspace unchanged.
-- The Windows 3 functional fix was confirmed in a Windows 3 VM in b125. The Windows 1/2 change has passed static executable checks; live qualification remains outstanding.
+- The Windows 3 functional fix was confirmed in a Windows 3 VM in b125. The Windows 2 fix has been confirmed by the project maintainer. Windows 1 live qualification remains outstanding.
 - Both executables identify as b126.
 
 ## What can you do with it?
