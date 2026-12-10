@@ -1105,10 +1105,13 @@ confirm_flags:
     pop ds
     ret
 ; Native multiline EDIT receives its own growable local heap.
-; Win1/2 real-mode path: use existing KERNEL GlobalAlloc/GlobalFree.
+; Windows 1 startup compatibility candidate: keep its original EDIT heap.
+; Windows 2 real-mode path: use existing KERNEL GlobalAlloc/GlobalFree.
 ; Reject handles outside the real-mode handle range. USER owns the
 ; heap after successful CreateWindow; fall back to HINST if unavailable.
 edit_heap_instance:
+    cmp byte ptr [HOSTMAJOR],2
+    jb edit_heap_fallback
     @PUSH 66
     xor ax,ax
     push ax
