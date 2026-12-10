@@ -1,4 +1,4 @@
-; NowBasic Micro 0.0.126 (b126) - native 8086 host, no workers.
+; NowBasic Micro 0.0.127 (b127) - native 8086 host, no workers.
 ; Shared Intel/MASM instruction source. @CALL / @PUSH / @PTR expanded by BUILD.PY.
 ; DGROUP constants are generated from the native data layout. No custom controls.
 start:
@@ -1105,7 +1105,7 @@ confirm_flags:
     pop ds
     ret
 ; Native multiline EDIT receives its own growable local heap.
-; Windows 1 startup compatibility candidate: keep its original EDIT heap.
+; Windows 1 compatibility: use its original EDIT heap.
 ; Windows 2 real-mode path: use existing KERNEL GlobalAlloc/GlobalFree.
 ; Reject handles outside the real-mode handle range. USER owns the
 ; heap after successful CreateWindow; fall back to HINST if unavailable.

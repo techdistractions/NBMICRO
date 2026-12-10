@@ -20,8 +20,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object DIST/NBMICRO3.EXE)" = 25d6f0e2b35f49b64bee3ed3005d235ecbb78849
-          test "$(git hash-object DIST/NBMICRO.EXE)" = 539a8ef816480c9ac44b4993ac414fa724c95444
+          test "$(git hash-object DIST/NBMICRO3.EXE)" = 4ab422309416304c163d96ee96d09b4e1266ce6f
+          test "$(git hash-object DIST/NBMICRO.EXE)" = 37cd8533156de56afeab8372d1a06af13f6fd2a2
           mkdir -p packages
           cd DIST
           zip -q -r ../packages/NBMICRO-COMPLETE.ZIP NBMICRO.EXE NBMICRO3.EXE HELP.TXT README.TXT EXAMPLES
@@ -29,8 +29,8 @@ jobs:
           zip -q -r ../packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE HELP.TXT README.TXT EXAMPLES
           cd ..
           for f in packages/*.ZIP; do unzip -tq "$f"; done
-          test "$(unzip -p packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 25d6f0e2b35f49b64bee3ed3005d235ecbb78849
-          test "$(unzip -p packages/NBMICRO-COMPLETE.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 25d6f0e2b35f49b64bee3ed3005d235ecbb78849
+          test "$(unzip -p packages/NBMICRO-WIN3.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 4ab422309416304c163d96ee96d09b4e1266ce6f
+          test "$(unzip -p packages/NBMICRO-COMPLETE.ZIP NBMICRO3.EXE | git hash-object --stdin)" = 4ab422309416304c163d96ee96d09b4e1266ce6f
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,8 +38,8 @@ jobs:
         run: |
           set -euo pipefail
           version="$(cat RELEASE.VERSION)"
-          test "$version" = 0.0.126
-          notes="Extends the separate native EDIT heap to Windows 1/2, addressing reported NBS loading and form synchronisation failures. No new early Windows imports. Win3 retains its previously VM-tested fix. Win2 fix confirmed by the project maintainer; Win1 live testing pending. Both EXEs identify as b126. Complete distributions, no patches required."
+          test "$version" = 0.0.127
+          notes="Corrects Windows 1 startup by using its original native EDIT heap. Windows 2 and 3 retain the independent EDIT heap correction for NBS loading and form synchronisation. The maintainer confirmed the Windows 1 startup correction and earlier Windows 2/3 fixes. Both EXEs identify as b127; sizes unchanged. Complete distributions; full regression outstanding."
           if gh release view "$version" >/dev/null 2>&1; then
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$version" -f sha="$GITHUB_SHA" -F force=true
             gh release upload "$version" packages/*.ZIP --clobber

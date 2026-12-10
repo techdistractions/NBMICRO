@@ -1,6 +1,6 @@
 # NowBasic Micro
 
-**Public WIP release — 0.0.126 (b126)**
+**Public WIP release — 0.0.127 (b127)**
 
 ## About the project
 
@@ -29,12 +29,12 @@ Download complete packages from the [releases page](https://github.com/techdistr
 
 Extract into a DOS-accessible directory, start Windows (`WIN /R` for Windows 3.0 real mode), and launch the appropriate executable from the directory containing HELP.TXT. Bring your own DOS and Windows installation.
 
-### Changes in 0.0.126
+### Changes in 0.0.127
 
-- Extend the independent native multiline EDIT heap to Windows 1/2, addressing the reported NBS loading and form synchronisation failures. Uses only existing early Windows KERNEL imports.
-- Windows 1/2 executable: 54,288 bytes (+48); Windows 3 remains 54,064 bytes. Compiler workspace unchanged.
-- The Windows 3 functional fix was confirmed in a Windows 3 VM in b125. The Windows 2 fix has been confirmed by the project maintainer. Windows 1 live qualification remains outstanding.
-- Both executables identify as b126.
+- Correct Windows 1 startup by using its original native EDIT heap mechanism.
+- Windows 2 and 3 retain the independent EDIT heap correction for NBS loading and form synchronisation.
+- The Windows 1 startup correction and earlier Windows 2/3 fixes have been confirmed by the project maintainer. Full regression testing remains outstanding.
+- Both executables identify as b127; sizes are unchanged.
 
 ## What can you do with it?
 
